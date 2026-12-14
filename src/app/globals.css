@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* Design tokens brand Yayasan Eunike (halaman user / aplikasi mobile) */
+@theme inline {
+  --color-brand: #612E8F;       /* ungu utama */
+  --color-brand-dark: #4a2270;
+  --color-accent: #DD188A;      /* magenta */
+  --color-lavender: #D9C7E1;
+  --color-pink: #FAD9E8;
+  --color-peach: #FEECE2;
+  --color-salmon: #FCD3C9;
+  --color-muted: #7a5a8f;
+  --color-line: #ead9f0;
+  --color-surface: #FEECE2;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: ui-rounded, ui-sans-serif, system-ui, sans-serif;
+}
+
+html { -webkit-tap-highlight-color: transparent; }
+body { @apply bg-surface text-brand antialiased; font-family: var(--font-sans); }
+h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
+
+/* Kerangka aplikasi mobile */
+.app { @apply relative mx-auto flex min-h-dvh w-full max-w-md flex-col overflow-x-clip bg-surface; }
+@media (min-width: 640px) { body { @apply bg-lavender; } .app { @apply my-0 shadow-2xl; } }
+.safe-top { padding-top: env(safe-area-inset-top); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+/* Komponen */
+.card { @apply rounded-3xl bg-white p-5 shadow-[0_4px_20px_-8px_rgba(97,46,143,0.25)]; }
+.input { @apply w-full rounded-2xl border-2 border-line bg-white px-4 py-3 text-base text-slate-800 outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/15; }
+.btn { @apply inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 font-bold text-white shadow-lg shadow-accent/30 transition active:scale-[0.97] disabled:opacity-50; }
+.btn-outline { @apply inline-flex min-h-12 items-center justify-center rounded-full border-2 border-brand bg-white px-6 font-bold text-brand transition active:scale-[0.97] disabled:opacity-40; }
+.choice { @apply flex min-h-12 cursor-pointer items-start gap-3 rounded-2xl border-2 border-line bg-white px-4 py-3 text-slate-700 transition active:scale-[0.99]; }
+.choice input { @apply mt-1 h-5 w-5 shrink-0 accent-accent; }
+.choice-on { @apply border-accent bg-pink text-brand; }
+
+/* Ornamen blob */
+.blob { @apply pointer-events-none absolute rounded-[42%_58%_63%_37%/45%_40%_60%_55%] opacity-70; }
+
+.brand-shell { font-family: Quicksand, var(--font-sans); }
+.brand-shell :is(h1, h2, h3, .font-display) { font-family: Baloo, var(--font-display); font-weight: 400; }
+
+.staff-shell h1, .staff-shell h2, .staff-shell h3 { font-family: inherit; }
+.staff-shell .card { @apply rounded-2xl border border-gray-200 bg-white p-5 shadow-none; }
+.staff-shell a.card:hover { @apply border-gray-400 bg-gray-50; }
+.staff-shell .btn { @apply rounded-lg bg-blue-600 text-white shadow-none hover:bg-blue-700; }
+.staff-shell .text-muted { @apply text-gray-500; }
+.staff-shell .text-accent { @apply text-blue-700; }
+.staff-shell .bg-brand { @apply bg-blue-600 text-white; }
+
+/* Kontrol laporan dan pengaturan di dalam kerangka admin. */
+.staff-shell :where(a, button, summary, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-blue-600);
+  outline-offset: 2px;
+}
+.staff-shell .admin-text-action,
+.staff-shell .admin-disclosure {
+  @apply relative w-fit max-w-full cursor-pointer rounded-md border border-transparent px-2 py-1 text-sm font-medium text-blue-700 no-underline;
+  overflow-wrap: anywhere;
+}
+.staff-shell .admin-text-action { @apply inline-flex min-h-8 items-center; }
+.staff-shell .admin-disclosure { @apply list-item; }
+.staff-shell .admin-text-action:hover,
+.staff-shell .admin-disclosure:hover { @apply border-gray-300 bg-gray-100 text-slate-800; }
+
+/* Member dan Staff berbagi ukuran kartu, tipografi dan navigasi tetap. */
+.mobile-shell { background: #fffdfd; color: #34203f; }
+.mobile-shell > main { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+.mobile-shell > main > .blob { display: none; }
+.mobile-shell header img { height: 2.25rem; }
+.mobile-avatar { width: 2.55rem; height: 2.55rem; display: grid; place-items: center; border-radius: 50%; background: #f5e8f3; color: #612e8f; font-weight: 700; }
+.mobile-greeting { position: relative; isolation: isolate; overflow: hidden; padding: 1.15rem; border-radius: 1.35rem; background: #f1e7f5; color: #542780; }
+.mobile-greeting::after { content: ""; position: absolute; z-index: -1; right: -2rem; bottom: -4.25rem; width: 11rem; height: 7rem; background: #fad9e8; border-radius: 65% 35% 40% 55%; transform: rotate(-20deg); }
+.mobile-section { margin-top: 1.25rem; }
+.mobile-section h2 { font-size: 1.45rem; margin: 0 0 .45rem; }
+.mobile-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; }
+.mobile-tile { display: flex; flex-direction: column; gap: .5rem; justify-content: center; align-items: flex-start; aspect-ratio: 1.15; padding: .65rem; min-width: 0; border-radius: 1rem; color: #492962; background: #f0e7f4; font-size: .82rem; font-weight: 700; line-height: 1.24; overflow-wrap: anywhere; }
+.mobile-tile[data-tone=pink] { background: #fbe5ee; color: #77265b; }
+.mobile-tile[data-tone=peach] { background: #feecdf; color: #773e40; }
+.mobile-tile span:first-child { display:grid; place-items:center; width:1.9rem; height:1.9rem; border-radius:.6rem; background:#ffffff94; }
+.mobile-bottom { position:fixed; z-index:21; bottom:calc(.45rem + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); width:min(calc(100% - .75rem),27.25rem); display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); padding:.25rem; border:1px solid #e8e0ee; border-radius:1.05rem; box-shadow:0 3px 14px #34144712; background:#fff; }
+.mobile-bottom a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.24rem; min-width:0; min-height:3.3rem; border-radius:.78rem; color:#5b5066; font-size:clamp(.58rem,2.6vw,.72rem); line-height:1.2; font-weight:700; }
+.mobile-bottom a span { display:grid; place-items:center; }
+.mobile-bottom svg { width:1.25rem; height:1.25rem; }
+.mobile-bottom a[aria-current] { color:#64348c; background:#f0e7fa; }
+.mobile-bottom .mobile-scan-link { justify-content:flex-end; padding-bottom:.28rem; color:#55267b; }
+.mobile-scan-link span { width:2.65rem; height:2.65rem; margin-top:-.72rem; border-radius:50%; background:#612e8f; color:white; box-shadow:0 0 0 3px white; }
+.mobile-scan-link svg { width:1.45rem; height:1.45rem; }
+.mobile-shell:has(.mobile-greeting-home) { background-color:#fbf8fb; }
+.mobile-shell:has(.mobile-greeting-home) header img { max-width:7.8rem; object-fit:contain; }
+.mobile-shell:has(.mobile-greeting-home) > header > div { min-height:3.75rem; padding-inline:1rem; }
+.mobile-shell:has(.mobile-greeting-home) .mobile-avatar { border:3px solid white; outline:1px solid #e6ddec; width:2.45rem; height:2.45rem; background:#f1e9f9; }
+.mobile-shell :is(.text-blue-600,.text-blue-700) { color: #612e8f; }
+.mobile-shell .bg-blue-600 { background-color: #612e8f; }
+.mobile-shell .bg-blue-50 { background-color: #f2ebf6; }
+.mobile-shell :is(button,a,input):focus-visible { outline: 3px solid #94387e; outline-offset: 2px; }
+
+.mobile-shell:has(.mobile-greeting-home) > main { padding-top:.8rem; }
