@@ -1,0 +1,12 @@
+{
+  "sources": {
+    "01_Spesifikasi_Kebutuhan.docx": "882cc041ff94524397a76d7fafa44cad4c20608ab04fafd04fbcb11aa733ba57",
+    "02_Arsitektur_dan_Integrasi.docx": "12e8b9ffd07250e901edaccf3ecc4ee55ac62c11ec290c7f880571480cff492d",
+    "04_Panduan_Pengguna_dan_SOP.docx": "92265d46d24eab43b4a3ff875c3f3886f70866b01d6db28d375d97f3df252b66",
+    "05_Runbook_Docker.docx": "34f793f5c3e3c257f6f77feefa31fe9e387250c05f43396d494d4f9cfd898f33",
+    "07_Berita_Acara_Serah_Terima.docx": "8ce84f5aced0f95d81d1b1eb8da2d73eb7db1920df807767d5f60bedeeeb15c7"
+  },
+  "output": {
+    "Dokumentasi_Eunike_SuperApp_2027.pdf": "b5a3d9f75654cce90f96fe31c09a1bc0e7a9e8afc9bd6b716c0453bbbec19cd8"
+  }
+}

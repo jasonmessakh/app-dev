@@ -1,0 +1,198 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Eunike SuperApp — ekspor CSV",
+    "description": "Kontrak handler GET yang terpasang pada Next App Router. Sesi browser dan peran BPE/admin diperlukan. Penanganan redirect berlaku melalui guard aplikasi. Server Actions diinventarisasi terpisah.",
+    "version": "1.0.0"
+  },
+  "components": {
+    "securitySchemes": {
+      "sesiEunike": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "eunike_session",
+        "description": "Cookie sesi aktif pada aplikasi Eunike."
+      }
+    }
+  },
+  "security": [
+    {
+      "sesiEunike": []
+    }
+  ],
+  "paths": {
+    "/admin/absensi/export": {
+      "get": {
+        "operationId": "exportAbsensi",
+        "summary": "Rekap absensi calon SK",
+        "description": "Tanpa parameter, CSV UTF-8 dengan BOM, separator koma, akhir baris CRLF.",
+        "x-csv-columns": [
+          "Waktu Sesi",
+          "Judul",
+          "SK Sesi",
+          "Tempat",
+          "Catatan Sesi",
+          "Suami",
+          "Istri",
+          "SK Pasangan",
+          "Hadir",
+          "Dicatat Oleh",
+          "Dicatat Pada"
+        ],
+        "x-source": "src/app/admin/absensi/export/route.ts",
+        "responses": {
+          "200": {
+            "description": "Berkas CSV berisi header dan baris hasil.",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "headers": {
+              "Content-Disposition": {
+                "description": "Nama lampiran mengikuti tanggal UTC.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            }
+          },
+          "3XX": {
+            "description": "Guard mengalihkan peramban ke login atau penggantian sandi. Kode numerik spesifik tidak ditetapkan handler.",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/export": {
+      "get": {
+        "operationId": "exportPendaftaran",
+        "summary": "Rekap Visi Misi dan pendaftaran calon SK",
+        "description": "CSV UTF-8 dengan BOM. Parameter pendaftaran membatasi baris pada pendaftaran sesuai status. Tanpa parameter, rekap mencakup Visi Misi yang belum memiliki pendaftaran.",
+        "x-csv-columns": [
+          "Tgl Visi Misi",
+          "Status Visi Misi",
+          "Nama Ayah",
+          "WA Ayah",
+          "Email Ayah",
+          "Tgl Lahir Ayah",
+          "Nama Ibu",
+          "WA Ibu",
+          "Email Ibu",
+          "Tgl Lahir Ibu",
+          "Tgl Anniversary",
+          "Alamat",
+          "SK Dipilih",
+          "Jadwal Visi Misi",
+          "Nama Anak",
+          "Tgl Lahir Anak",
+          "Kelas Anak",
+          "Sekolah Anak",
+          "Kakak 1",
+          "Tgl Lahir Kakak 1",
+          "Kakak 2",
+          "Tgl Lahir Kakak 2",
+          "Riwayat Visi Misi/BPE",
+          "Alasan",
+          "Pertanyaan",
+          "Anggota Jemaat",
+          "Beribadah Di",
+          "Tgl Pendaftaran",
+          "Status Pendaftaran",
+          "Suami",
+          "HP Suami",
+          "Istri",
+          "HP Istri",
+          "Tgl Menikah",
+          "SK (Pendaftaran)",
+          "Periode",
+          "Pembayaran",
+          "Anak Terdaftar",
+          "Form Suami",
+          "Form Istri",
+          "Referensi (terisi/total)",
+          "Nama Referensi",
+          "Wawancara Terakhir",
+          "Status Wawancara",
+          "Rekomendasi"
+        ],
+        "x-source": "src/app/admin/export/route.ts",
+        "responses": {
+          "200": {
+            "description": "Berkas CSV berisi header dan baris hasil.",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "headers": {
+              "Content-Disposition": {
+                "description": "Nama lampiran mengikuti tanggal UTC.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            }
+          },
+          "3XX": {
+            "description": "Guard mengalihkan peramban ke login atau penggantian sandi. Kode numerik spesifik tidak ditetapkan handler.",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Status pendaftaran tidak valid."
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "pendaftaran",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "semua",
+                "diajukan",
+                "diterima",
+                "ditolak",
+                "ditunda",
+                "tidak_lanjut"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}
