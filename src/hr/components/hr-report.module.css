@@ -1,0 +1,127 @@
+.scroller {
+  position: relative;
+  overflow: auto;
+  max-width: 100%;
+  max-height: 65vh;
+  isolation: isolate;
+  border: 1px solid #cbd8e4;
+  border-radius: .65rem;
+  scrollbar-color: #9aaec1 #f1f5f9;
+}
+
+.scroller:focus-visible,
+.scrollButton:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.scrollButton {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid #cbd5e1;
+  border-radius: .4rem;
+  background-color: white;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.scrollButton:hover {
+  background-color: #eff6ff;
+}
+
+.table {
+  --name-width: clamp(7.5rem, 24vw, 12rem);
+  --cell-width: 3rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  width: calc(var(--name-width) + 39 * var(--cell-width));
+  min-width: 100%;
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+  color: #203f60;
+}
+
+.nameColumn { width: var(--name-width); }
+.alternate { background-color: #eef6fc; }
+
+.table :is(th, td) {
+  padding: .32rem .2rem;
+  text-align: center;
+  border-right: 1px solid #dce6ee;
+  border-bottom: 1px solid #dbe4eb;
+  line-height: 1.2;
+}
+
+.table .identity {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background-color: white;
+  text-align: left;
+  overflow-wrap: anywhere;
+  padding: .35rem .7rem;
+  color: #24364b;
+  border-right-color: #adbfcd;
+}
+
+.table thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  color: #314c67;
+}
+
+.table thead th { background-color: #f6f9fc; }
+.table thead .identity { background-color: #f6f9fc; }
+.table thead tr:first-child th { padding-block: .5rem; }
+.table thead tr:first-child th:nth-child(odd):not(:first-child),
+.table thead tr:nth-child(2) th:is(:nth-child(6n+4), :nth-child(6n+5), :nth-child(6n+6)) {
+  background-color: #dcebf9;
+}
+
+.table thead tr:nth-child(2) th {
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.table thead tr:first-child th,
+.table thead tr:nth-child(2) th:nth-child(3n),
+.table tbody tr:not(.group) td:nth-child(3n+1) {
+  border-right-color: #b6cadb;
+}
+
+.table thead tr:first-child th:last-child,
+.table thead tr:nth-child(2) th:nth-last-child(-n+3),
+.table tbody tr:not(.group) td:nth-last-child(-n+3) {
+  background-color: #e5eef6;
+  font-weight: 700;
+}
+
+.table thead tr:first-child th:last-child,
+.table thead tr:nth-child(2) th:nth-last-child(3),
+.table tbody tr:not(.group) td:nth-last-child(3) {
+  border-left: 2px solid #8fa7bc;
+}
+
+.table .group :is(th, td) {
+  background-color: #e5edf4;
+  border-bottom-color: #c6d5e1;
+  border-right-color: transparent;
+}
+
+.table .group th {
+  color: #324d69;
+  font-weight: 700;
+}
+
+.table [data-excluded] {
+  background-image: repeating-linear-gradient(135deg, transparent 0 4px, #64748b25 4px 5px);
+}
+
+@media (forced-colors: active) {
+  .table [data-excluded] { border-style: dashed; }
+}
