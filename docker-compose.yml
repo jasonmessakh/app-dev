@@ -1,0 +1,64 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: eunike-clean-db
+    environment:
+      POSTGRES_USER: eunike_app
+      POSTGRES_PASSWORD: ${EUNIKE_DB_PASSWORD:?Isi sandi DB lokal yang sudah digunakan}
+      POSTGRES_DB: eunike_demo
+    ports:
+      - "127.0.0.1:5438:5432"
+    volumes:
+      - eunike_clean_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eunike_app -d eunike_demo"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    image: eunike-clean-migrate:local
+    build:
+      context: .
+      target: build
+    container_name: eunike-clean-migrate
+    environment:
+      DATABASE_URL: ${EUNIKE_COMPOSE_DATABASE_URL:-postgresql://eunike_app:${EUNIKE_DB_PASSWORD}@db:5432/eunike_demo}
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["npm", "run", "db:deploy"]
+    restart: "no"
+
+  web:
+    build: .
+    image: eunike-clean-web:local
+    container_name: eunike-clean-web
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      DATABASE_URL: ${EUNIKE_COMPOSE_DATABASE_URL:-postgresql://eunike_app:${EUNIKE_DB_PASSWORD}@db:5432/eunike_demo}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-}
+      APP_URL: ${APP_URL:-http://localhost:3003}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    volumes:
+      - eunike_hr_private:/app/hr-private
+      - eunike_sk_uploads:/app/uploads
+    ports:
+      - "127.0.0.1:3003:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+volumes:
+  eunike_sk_uploads:
+    name: eunike_sk_uploads
+  eunike_hr_private:
+    name: eunike_hr_private
+  eunike_clean_pgdata:
+    name: eunike_clean_pgdata

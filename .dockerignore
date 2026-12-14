@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+perbaikan-keputusan-sk
+.env
+.env.*
+!.env.example
+backups
+uploads
+hr-private
+*.tsbuildinfo
+*.log
+
+.env.eunike-lab-01

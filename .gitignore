@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.env
+.env.*
+!.env.example
+!.env.eunike-lab-01.example
+backups/
+uploads/
+hr-private/
+*.tsbuildinfo
+*.log
+
+.env.eunike-lab-01

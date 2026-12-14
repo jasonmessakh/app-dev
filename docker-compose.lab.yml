@@ -1,0 +1,56 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: eunike_app
+      POSTGRES_PASSWORD: ${LAB_EUNIKE_DB_PASSWORD:?Lab database password required}
+      POSTGRES_DB: eunike_demo
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eunike_app -d eunike_demo"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    image: eunike-lab-01-migrate:lab
+    build:
+      context: .
+      target: build
+    environment:
+      DATABASE_URL: postgresql://eunike_app:${LAB_EUNIKE_DB_PASSWORD:?Lab database password required}@db:5432/eunike_demo
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["npm", "run", "db:deploy"]
+    restart: "no"
+
+  web:
+    build: .
+    image: eunike-lab-01-web:lab
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      DATABASE_URL: postgresql://eunike_app:${LAB_EUNIKE_DB_PASSWORD:?Lab database password required}@db:5432/eunike_demo
+      BETTER_AUTH_SECRET: ${LAB_EUNIKE_AUTH_SECRET:?Lab auth secret required}
+      APP_URL: http://localhost:3004
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    volumes:
+      - hr_private:/app/hr-private
+      - sk_uploads:/app/uploads
+    ports:
+      - "127.0.0.1:3004:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+volumes:
+  pgdata:
+  sk_uploads:
+  hr_private:
