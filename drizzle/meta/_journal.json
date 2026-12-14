@@ -1,0 +1,69 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796012538094,
+      "tag": "0000_unified_hr",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796083200000,
+      "tag": "0001_admin_role_groups",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796204256765,
+      "tag": "0002_profile_group_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796722222270,
+      "tag": "0003_absensi_anggota",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796785407479,
+      "tag": "0004_group_management",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796947200000,
+      "tag": "0005_hr_request_durations",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796980187399,
+      "tag": "0006_hr_request_correction",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797018071413,
+      "tag": "0007_sk_attendance_policy",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797019815187,
+      "tag": "0008_bor_qr_meetings",
+      "breakpoints": true
+    }
+  ]
+}
