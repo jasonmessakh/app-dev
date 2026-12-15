@@ -45,8 +45,10 @@ Impor mencocokkan UUID dan memasukkan baris yang belum tersedia. Koreksi terhada
 
 | Biodata | Urutan tipe dan jumlah grup aktif dalam paket | Total |
 |---|---|---:|
-| Ayah dan ibu, masing-masing | KTB Kelompok (23), KBK 1 (2), KBK 2 (7), SK Turra Orangtua (4) | 36 |
-| Setiap anak | SK Anak Balita (7), SK Anak Kecil (25), SK Anak Besar (6) | 38 |
+| Setiap orang tua keluarga baru | KTB Kelompok (23), KBK 1 (2), KBK 2 (7), SK Turra Orangtua (4) | 36 |
+| Setiap anak yang didaftarkan | SK Anak Balita (7) | 7 |
+
+SK Anak Kecil dan SK Anak Besar tetap tersedia untuk perpindahan setelah pendaftaran. [Tahap 0](../qa/tahap-0.md) mempertahankan grup pribadi orang tua keluarga lama. Aturan pendamping efektif tetap berasal dari pengaturan admin. Saat anak terakhir keluar, hanya penanda pendamping otomatis yang tidak diperlukan lagi yang dilepas. Riwayat sesi sebelumnya tetap utuh.
 
 Kelayakan ditentukan dari UUID tipe dan penanda aktif grup. KTB Pengajaran, KTB Parenting, tipe guru dan tipe internal tetap tercatat di master. Form keluarga hanya menawarkan tipe yang tercantum pada tabel di atas. Angka tersebut berlaku untuk master kiriman ini. Di dalam setiap tipe, grup dengan `groupSorting` positif diurutkan menaik, diikuti grup tanpa urutan positif. Nilai yang sama diurutkan menurut nama dan kemudian UUID.
 

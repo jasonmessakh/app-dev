@@ -15,14 +15,15 @@ export type DUField = { name: string; label: string; type: string; value: string
 export type DUSection = { title: string; prefix: string; parent: boolean; fields: DUField[]; groupIds: string[]; hasUnavailableGroups: boolean };
 
 type Props = {
-  token: string; filledAt: string; previouslyFilled: boolean; period: string;
+  token: string; memberPath?: string; filledAt: string; previouslyFilled: boolean; period: string;
   familyFields: DUField[]; sections: DUSection[]; groups: RegistrationGroup[];
 };
 
 const inputClass = "w-full rounded-2xl border border-line bg-white px-4 py-3 text-base outline-none focus:border-brand";
 
-export function GroupForm({ token, filledAt, previouslyFilled, period, familyFields, sections, groups }: Props) {
-  const [state, action, pending] = useActionState(kirimDU, {} as DUFormState, `/daftar-ulang/${token}`);
+export function GroupForm({ token, memberPath, filledAt, previouslyFilled, period, familyFields, sections, groups }: Props) {
+  const permalink = memberPath ?? `/daftar-ulang/${token}`;
+  const [state, action, pending] = useActionState(kirimDU, {} as DUFormState, permalink);
   const available = state.groups ?? groups;
   const catalogs = {
     parent: new Map<string, { title: string; groups: RegistrationGroup[] }>(),
@@ -34,7 +35,7 @@ export function GroupForm({ token, filledAt, previouslyFilled, period, familyFie
     category.groups.push(group);
     categories.set(group.typeId, category);
   }
-  const missingCatalog = !catalogs.parent.size || (sections.some(s => !s.parent) && !catalogs.child.size);
+  const missingCatalog = (sections.some(s => s.parent) && !catalogs.parent.size) || (sections.some(s => !s.parent) && !catalogs.child.size);
   useEffect(() => {
     const firstError = Object.keys(state.errors ?? {})[0];
     if (firstError) document.getElementById(firstError)?.focus();
@@ -48,7 +49,7 @@ export function GroupForm({ token, filledAt, previouslyFilled, period, familyFie
     };
     return <label key={name} className="block"><span className="mb-1 block text-sm font-semibold">{label}</span>
       {type === "gender" ? <select {...props}><option value="">Pilih</option><option>Laki-laki</option><option>Perempuan</option></select>
-        : <input {...props} type={type} />}
+        : <input {...props} type={type} readOnly={!!memberPath && /^a\d+\.(fullName|birthDate)$/.test(name)} />}
       {error && <span id={name + "-error"} className="text-sm text-red-700">{error}</span>}
     </label>;
   }
@@ -86,16 +87,18 @@ export function GroupForm({ token, filledAt, previouslyFilled, period, familyFie
     <input type="hidden" name="filledAt" value={filledAt} />
     <div className="rounded-3xl bg-brand p-5 text-peach">
       <h1 className="text-2xl font-extrabold">Daftar Ulang</h1>
-      <p className="mt-1 text-sm opacity-90">Selamat! Cukup diisi salah satu, Ayah atau Ibu. Sebagian data sudah kami isikan dari pendaftaran, silakan periksa dan lengkapi.</p>
+      <p className="mt-1 text-sm opacity-90">{memberPath
+        ? "Lengkapi data anak yang didaftarkan. Akun dan grup pribadi orang tua tetap sama. Pendamping mengikuti pengaturan grup anak."
+        : "Sebagian data sudah kami isikan dari pendaftaran. Silakan periksa dan lengkapi."}</p>
       {previouslyFilled && <p className="mt-3 rounded-2xl bg-white/20 p-2 text-sm">Form ini sudah pernah dikirim. Anda masih bisa memperbaikinya.</p>}
     </div>
     {state.error && <div role="alert" className="rounded-2xl bg-red-50 p-3 text-sm text-red-700">{state.error}
-      {state.reload && <a className="ml-1 font-bold underline" href={`/daftar-ulang/${token}`}>Buka isian terbaru</a>}
+      {state.reload && <a className="ml-1 font-bold underline" href={permalink}>Buka isian terbaru</a>}
     </div>}
     <Fragment key={state.draft?.id ?? "initial"}>
-    <section className="card space-y-4"><h2 className="text-lg font-bold">Keluarga</h2>
+    {!memberPath && <section className="card space-y-4"><h2 className="text-lg font-bold">Keluarga</h2>
       {familyFields.map(field)}
-    </section>
+    </section>}
     {sections.filter(s => s.parent).map(personSection)}
     {sections.some(s => !s.parent) && <p className="rounded-2xl bg-pink p-3 text-sm">Komitmen persembahan anak berlaku untuk periode <b>{period}</b>. Isi nominal dalam Rupiah tanpa titik.</p>}
     {sections.filter(s => !s.parent).map(personSection)}

@@ -17,18 +17,21 @@ Dihasilkan oleh `npm run docs:generate`. Kolom terakhir menunjuk impor statis lo
 | `src/app/(staff)/wawancara/layout.tsx` |  | `src/components/mobile-shell.tsx` |
 | `src/app/(staff)/wawancara/page.tsx` | `/wawancara` | `src/components/interview/list.tsx` |
 | `src/app/(user)/bantuan/page.tsx` | `/bantuan` |  |
-| `src/app/(user)/daftar-ulang/[token]/actions.ts` |  | `src/app/(user)/daftar-ulang/[token]/group-form.tsx`, `src/db/index.ts`, `src/db/schema-admin.ts`, `src/db/schema.ts`, `src/lib/daftar-ulang.ts`, `src/lib/ktb-membership.ts`, `src/lib/sk-groups.ts` |
+| `src/app/(user)/daftar-ulang/[token]/actions.ts` |  | `src/app/(user)/daftar-ulang/[token]/group-form.tsx`, `src/db/index.ts`, `src/db/schema-admin.ts`, `src/db/schema.ts`, `src/lib/auth.ts`, `src/lib/daftar-ulang.ts`, `src/lib/ktb-membership.ts`, `src/lib/sk-children.ts`, `src/lib/sk-groups.ts`, `src/lib/sk-household.ts` |
 | `src/app/(user)/daftar-ulang/[token]/group-form.tsx` |  | `src/app/(user)/daftar-ulang/[token]/actions.ts`, `src/lib/sk-groups.ts` |
-| `src/app/(user)/daftar-ulang/[token]/page.tsx` | `/daftar-ulang/[token]` | `src/app/(user)/daftar-ulang/[token]/group-form.tsx`, `src/db/index.ts`, `src/db/schema-admin.ts`, `src/lib/daftar-ulang.ts`, `src/lib/periode.ts`, `src/lib/sk-groups.ts` |
-| `src/app/(user)/isi/[token]/actions.ts` |  | `src/db/index.ts`, `src/db/schema.ts`, `src/lib/form-parse.ts`, `src/lib/forms-db.ts` |
-| `src/app/(user)/isi/[token]/page.tsx` | `/isi/[token]` | `src/app/(user)/isi/[token]/actions.ts`, `src/components/form-renderer.tsx`, `src/db/index.ts`, `src/db/schema.ts`, `src/lib/forms-db.ts` |
+| `src/app/(user)/daftar-ulang/[token]/page.tsx` | `/daftar-ulang/[token]` | `src/app/(user)/daftar-ulang/[token]/registration-form.tsx` |
+| `src/app/(user)/daftar-ulang/[token]/registration-form.tsx` |  | `src/app/(user)/daftar-ulang/[token]/group-form.tsx`, `src/db/index.ts`, `src/db/schema-admin.ts`, `src/lib/auth.ts`, `src/lib/daftar-ulang.ts`, `src/lib/periode.ts`, `src/lib/sk-groups.ts`, `src/lib/sk-household.ts` |
+| `src/app/(user)/isi/[token]/actions.ts` |  | `src/db/index.ts`, `src/db/schema.ts`, `src/lib/auth.ts`, `src/lib/form-parse.ts`, `src/lib/forms-db.ts`, `src/lib/sk-household.ts` |
+| `src/app/(user)/isi/[token]/individual-form.tsx` |  | `src/app/(user)/isi/[token]/actions.ts`, `src/components/form-renderer.tsx`, `src/db/index.ts`, `src/db/schema.ts`, `src/lib/auth.ts`, `src/lib/forms-db.ts`, `src/lib/sk-household.ts` |
+| `src/app/(user)/isi/[token]/page.tsx` | `/isi/[token]` | `src/app/(user)/isi/[token]/individual-form.tsx` |
 | `src/app/(user)/layout.tsx` |  | `src/components/bottom-nav.tsx`, `src/components/brand-shell.tsx`, `src/lib/auth.ts`, `src/lib/portal-roles.ts` |
 | `src/app/(user)/page.tsx` | `/` |  |
-| `src/app/(user)/pendaftaran/actions.ts` |  | `src/db/index.ts`, `src/db/schema.ts`, `src/forms/registration-steps.ts`, `src/lib/form-parse.ts`, `src/lib/forms-db.ts`, `src/lib/storage.ts` |
-| `src/app/(user)/pendaftaran/page.tsx` | `/pendaftaran` | `src/app/(user)/pendaftaran/actions.ts`, `src/components/form-renderer.tsx`, `src/db/index.ts`, `src/db/schema.ts`, `src/lib/forms-db.ts` |
+| `src/app/(user)/pendaftaran/actions.ts` |  | `src/db/index.ts`, `src/db/schema.ts`, `src/forms/registration-steps.ts`, `src/lib/auth.ts`, `src/lib/form-parse.ts`, `src/lib/forms-db.ts`, `src/lib/sk-children.ts`, `src/lib/sk-household.ts`, `src/lib/storage.ts` |
+| `src/app/(user)/pendaftaran/page.tsx` | `/pendaftaran` | `src/app/(user)/pendaftaran/registration-form.tsx` |
+| `src/app/(user)/pendaftaran/registration-form.tsx` |  | `src/app/(user)/pendaftaran/actions.ts`, `src/components/form-renderer.tsx`, `src/components/sk-parent-choices.tsx`, `src/db/index.ts`, `src/db/schema.ts`, `src/forms/types.ts`, `src/lib/auth.ts`, `src/lib/forms-db.ts`, `src/lib/sk-household.ts` |
 | `src/app/(user)/terima-kasih/page.tsx` | `/terima-kasih` |  |
-| `src/app/(user)/visi-misi/actions.ts` |  | `src/db/index.ts`, `src/db/schema.ts`, `src/lib/form-parse.ts`, `src/lib/forms-db.ts` |
-| `src/app/(user)/visi-misi/page.tsx` | `/visi-misi` | `src/app/(user)/visi-misi/actions.ts`, `src/components/form-renderer.tsx`, `src/lib/forms-db.ts` |
+| `src/app/(user)/visi-misi/actions.ts` |  | `src/db/index.ts`, `src/db/schema.ts`, `src/lib/auth.ts`, `src/lib/form-parse.ts`, `src/lib/forms-db.ts`, `src/lib/sk-household.ts` |
+| `src/app/(user)/visi-misi/page.tsx` | `/visi-misi` | `src/app/(user)/visi-misi/actions.ts`, `src/components/form-renderer.tsx`, `src/components/sk-parent-choices.tsx`, `src/lib/forms-db.ts`, `src/lib/sk-household.ts` |
 | `src/app/admin/absensi/[id]/page.tsx` | `/admin/absensi/[id]` | `src/app/admin/absensi/actions.ts`, `src/app/admin/ui.tsx`, `src/lib/admin-sort.ts`, `src/lib/attendance.ts`, `src/lib/auth.ts`, `src/lib/wa.ts` |
 | `src/app/admin/absensi/actions.ts` |  | `src/db/index.ts`, `src/db/schema-admin.ts`, `src/lib/attendance.ts`, `src/lib/auth.ts`, `src/lib/wa.ts` |
 | `src/app/admin/absensi/export/route.ts` | `/admin/absensi/export` | `src/db/index.ts`, `src/db/schema-admin.ts`, `src/db/schema-auth.ts`, `src/db/schema.ts`, `src/lib/auth.ts`, `src/lib/sk-csv.ts`, `src/lib/wa.ts` |
@@ -44,7 +47,7 @@ Dihasilkan oleh `npm run docs:generate`. Kolom terakhir menunjuk impor statis lo
 | `src/app/admin/bor/change-form.tsx` |  | `src/app/admin/bor/actions.ts`, `src/app/admin/ui.tsx` |
 | `src/app/admin/bor/page.tsx` | `/admin/bor` | `src/app/admin/bor/change-form.tsx`, `src/app/admin/ui.tsx`, `src/bor/service.ts`, `src/lib/auth.ts` |
 | `src/app/admin/daftar-ulang/actions.ts` |  | `src/db/index.ts`, `src/db/schema-admin.ts`, `src/db/schema.ts`, `src/lib/auth.ts`, `src/lib/daftar-ulang.ts`, `src/lib/sk-activation.ts` |
-| `src/app/admin/daftar-ulang/activation-panel.tsx` |  | `src/app/admin/daftar-ulang/actions.ts`, `src/app/admin/ui.tsx`, `src/components/admin-sort.tsx`, `src/db/demo/parent-access.ts`, `src/db/index.ts`, `src/db/schema-admin.ts`, `src/db/schema.ts`, `src/lib/admin-sort.ts`, `src/lib/daftar-ulang.ts`, `src/lib/sk-family-match.ts`, `src/lib/sk-groups.ts` |
+| `src/app/admin/daftar-ulang/activation-panel.tsx` |  | `src/app/admin/daftar-ulang/actions.ts`, `src/app/admin/ui.tsx`, `src/components/admin-sort.tsx`, `src/db/demo/parent-access.ts`, `src/db/index.ts`, `src/db/schema-admin.ts`, `src/db/schema.ts`, `src/lib/admin-sort.ts`, `src/lib/daftar-ulang.ts`, `src/lib/sk-family-match.ts`, `src/lib/sk-groups.ts`, `src/lib/sk-household.ts` |
 | `src/app/admin/daftar-ulang/copy-family-link.tsx` |  | `src/app/admin/ui.tsx` |
 | `src/app/admin/daftar-ulang/page.tsx` | `/admin/daftar-ulang` | `src/app/admin/daftar-ulang/activation-panel.tsx`, `src/app/admin/ui.tsx`, `src/db/index.ts`, `src/db/schema-admin.ts`, `src/db/schema.ts`, `src/lib/admin-sort.ts`, `src/lib/auth.ts`, `src/lib/wa.ts` |
 | `src/app/admin/export/route.ts` | `/admin/export` | `src/db/index.ts`, `src/db/schema-auth.ts`, `src/db/schema.ts`, `src/lib/auth.ts`, `src/lib/sk-csv.ts` |
@@ -70,7 +73,7 @@ Dihasilkan oleh `npm run docs:generate`. Kolom terakhir menunjuk impor statis lo
 | `src/app/admin/layout.tsx` |  | `src/components/staff-shell.tsx`, `src/lib/auth.ts` |
 | `src/app/admin/maintenance/page.tsx` | `/admin/maintenance` | `src/app/admin/ui.tsx` |
 | `src/app/admin/page.tsx` | `/admin` | `src/app/admin/ui.tsx`, `src/db/index.ts`, `src/db/schema-admin.ts`, `src/db/schema-auth.ts`, `src/db/schema.ts`, `src/lib/admin-sort.ts`, `src/lib/auth.ts`, `src/lib/wa.ts` |
-| `src/app/admin/pendaftaran/[id]/page.tsx` | `/admin/pendaftaran/[id]` | `src/app/admin/daftar-ulang/actions.ts`, `src/app/admin/daftar-ulang/activation-panel.tsx`, `src/app/admin/daftar-ulang/copy-family-link.tsx`, `src/app/admin/field-label.tsx`, `src/app/admin/pendaftaran/actions.ts`, `src/app/admin/ui.tsx`, `src/components/admin-sort.tsx`, `src/db/index.ts`, `src/db/interviewer-access.ts`, `src/db/schema-admin.ts`, `src/db/schema-auth.ts`, `src/db/schema.ts`, `src/lib/admin-sort.ts`, `src/lib/answers.ts`, `src/lib/auth.ts`, `src/lib/sk-module-settings.ts`, `src/lib/wa-template.ts`, `src/lib/wa.ts` |
+| `src/app/admin/pendaftaran/[id]/page.tsx` | `/admin/pendaftaran/[id]` | `src/app/admin/daftar-ulang/actions.ts`, `src/app/admin/daftar-ulang/activation-panel.tsx`, `src/app/admin/daftar-ulang/copy-family-link.tsx`, `src/app/admin/field-label.tsx`, `src/app/admin/pendaftaran/actions.ts`, `src/app/admin/ui.tsx`, `src/components/admin-sort.tsx`, `src/db/index.ts`, `src/db/interviewer-access.ts`, `src/db/schema-admin.ts`, `src/db/schema-auth.ts`, `src/db/schema.ts`, `src/lib/admin-sort.ts`, `src/lib/answers.ts`, `src/lib/auth.ts`, `src/lib/sk-household.ts`, `src/lib/sk-module-settings.ts`, `src/lib/wa-template.ts`, `src/lib/wa.ts` |
 | `src/app/admin/pendaftaran/actions.ts` |  | `src/db/index.ts`, `src/db/interviewer-access.ts`, `src/db/schema-auth.ts`, `src/db/schema.ts`, `src/lib/auth.ts`, `src/lib/wa.ts` |
 | `src/app/admin/pendaftaran/page.tsx` | `/admin/pendaftaran` | `src/app/admin/ui.tsx`, `src/db/index.ts`, `src/db/schema.ts`, `src/lib/admin-sort.ts`, `src/lib/auth.ts` |
 | `src/app/admin/pengaturan/actions.ts` |  | `src/hr/db.ts`, `src/lib/auth.ts`, `src/lib/wa-template.ts` |
@@ -123,7 +126,8 @@ Dihasilkan oleh `npm run docs:generate`. Kolom terakhir menunjuk impor statis lo
 | `src/app/portal/bor/page.tsx` | `/portal/bor` | `src/app/portal/absensi-anggota/attendance.module.css`, `src/bor/service.ts`, `src/components/mobile-shell.tsx` |
 | `src/app/portal/bor/sesi/[id]/page.tsx` | `/portal/bor/sesi/[id]` | `src/app/portal/absensi-anggota/attendance.module.css`, `src/app/portal/absensi-anggota/display.ts`, `src/app/portal/bor/sesi/[id]/roster.tsx`, `src/bor/service.ts`, `src/components/mobile-shell.tsx` |
 | `src/app/portal/bor/sesi/[id]/roster.tsx` |  | `src/app/portal/absensi-anggota/attendance.module.css`, `src/app/portal/absensi-anggota/display.ts`, `src/app/portal/bor/actions.ts`, `src/bor/service.ts`, `src/lib/member-attendance.ts` |
-| `src/app/portal/page.tsx` | `/portal` | `src/app/portal/home.module.css`, `src/app/portal/quick-links.tsx`, `src/bor/service.ts`, `src/components/mobile-shell.tsx`, `src/components/upcoming-agenda.tsx`, `src/hr/auth.ts`, `src/hr/queries.ts`, `src/lib/member-attendance.ts`, `src/lib/portal-roles.ts` |
+| `src/app/portal/page.tsx` | `/portal` | `src/app/portal/home.module.css`, `src/app/portal/quick-links.tsx`, `src/bor/service.ts`, `src/components/mobile-shell.tsx`, `src/components/upcoming-agenda.tsx`, `src/db/index.ts`, `src/hr/auth.ts`, `src/hr/queries.ts`, `src/lib/member-attendance.ts`, `src/lib/portal-roles.ts`, `src/lib/sk-household.ts` |
+| `src/app/portal/pendaftaran-anak/page.tsx` | `/portal/pendaftaran-anak` | `src/app/(user)/daftar-ulang/[token]/registration-form.tsx`, `src/app/(user)/isi/[token]/individual-form.tsx`, `src/app/(user)/pendaftaran/registration-form.tsx`, `src/app/(user)/visi-misi/actions.ts`, `src/components/form-renderer.tsx`, `src/components/mobile-shell.tsx`, `src/db/index.ts`, `src/db/schema-admin.ts`, `src/db/schema.ts`, `src/lib/forms-db.ts`, `src/lib/sk-household.ts`, `src/lib/sk-progress.ts` |
 | `src/app/portal/pengumuman/page.tsx` | `/portal/pengumuman` | `src/components/mobile-shell.tsx`, `src/hr/auth.ts`, `src/hr/db.ts`, `src/hr/domain.ts`, `src/lib/portal-roles.ts` |
 | `src/app/portal/quick-links.tsx` |  | `src/app/portal/home.module.css` |
 | `src/app/portal/scan-qr/page.tsx` | `/portal/scan-qr` | `src/app/portal/scan-qr/scanner.tsx`, `src/components/mobile-shell.tsx` |
@@ -149,6 +153,7 @@ Dihasilkan oleh `npm run docs:generate`. Kolom terakhir menunjuk impor statis lo
 | `src/components/login-form.tsx` |  | `src/app/(staff)/login/actions.ts`, `src/app/admin/ui.tsx`, `src/lib/portal-roles.ts` |
 | `src/components/logout-button.tsx` |  |  |
 | `src/components/mobile-shell.tsx` |  | `src/components/brand-shell.tsx`, `src/lib/auth.ts` |
+| `src/components/sk-parent-choices.tsx` |  | `src/lib/sk-household.ts` |
 | `src/components/staff-navigation.tsx` |  |  |
 | `src/components/staff-shell.tsx` |  | `src/app/(staff)/login/actions.ts`, `src/components/admin-mobile-menu.tsx`, `src/components/logout-button.tsx`, `src/components/staff-navigation.tsx`, `src/lib/auth.ts`, `src/lib/portal-roles.ts` |
 | `src/components/sw-register.tsx` |  |  |
@@ -241,11 +246,14 @@ Dihasilkan oleh `npm run docs:generate`. Kolom terakhir menunjuk impor statis lo
 | `src/lib/periode.ts` |  |  |
 | `src/lib/portal-roles.ts` |  | `src/db/reference-data.ts`, `src/db/schema-auth.ts` |
 | `src/lib/settings.ts` |  | `src/db/index.ts`, `src/db/schema.ts`, `src/forms/types.ts` |
-| `src/lib/sk-activation.ts` |  | `src/db/index.ts`, `src/db/schema-admin.ts`, `src/db/schema.ts`, `src/group-management/family-roster.ts`, `src/lib/daftar-ulang.ts`, `src/lib/ktb-membership.ts`, `src/lib/member-provisioning.ts`, `src/lib/periode.ts`, `src/lib/sk-family-match.ts`, `src/lib/sk-groups.ts` |
+| `src/lib/sk-activation.ts` |  | `src/db/index.ts`, `src/db/schema-admin.ts`, `src/db/schema.ts`, `src/group-management/family-roster.ts`, `src/lib/daftar-ulang.ts`, `src/lib/ktb-membership.ts`, `src/lib/member-provisioning.ts`, `src/lib/periode.ts`, `src/lib/sk-children.ts`, `src/lib/sk-family-match.ts`, `src/lib/sk-groups.ts`, `src/lib/sk-household.ts` |
+| `src/lib/sk-children.ts` |  | `src/lib/daftar-ulang.ts`, `src/lib/form-parse.ts` |
 | `src/lib/sk-csv.ts` |  |  |
 | `src/lib/sk-family-match.ts` |  | `src/db/index.ts`, `src/lib/daftar-ulang.ts` |
 | `src/lib/sk-groups.ts` |  | `src/db/index.ts`, `src/db/schema.ts`, `src/lib/ktb-membership.ts` |
+| `src/lib/sk-household.ts` |  | `src/db/index.ts`, `src/db/schema.ts`, `src/forms/types.ts`, `src/group-management/family-roster.ts`, `src/lib/auth.ts` |
 | `src/lib/sk-module-settings.ts` |  | `src/hr/db.ts`, `src/lib/wa-template.ts` |
+| `src/lib/sk-progress.ts` |  | `src/db/index.ts`, `src/lib/sk-household.ts` |
 | `src/lib/storage.ts` |  |  |
 | `src/lib/wa-template.ts` |  |  |
 | `src/lib/wa.ts` |  |  |

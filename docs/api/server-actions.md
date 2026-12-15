@@ -23,25 +23,25 @@ BPE mengacu ke peran portal `karyawan`. Panel desktop memeriksa akses kelompok A
 
 | Fungsi dan baris | Izin | Masukan | Hasil dan kondisi |
 |---|---|---|---|
-| `kirimDU` · 12 | Pemegang token daftar ulang | keadaan formulir, token, filledAt, bidang keluarga dan biodata. Pilihan berulang memakai s.groupIds, i.groupIds, a0.groupIds hingga a3.groupIds | Periksa minimal satu grup aktif dengan tipe yang diperbolehkan untuk biodata orang tersebut. Simpan array ID dalam biodata masing-masing. Konflik isian versi lama, pilihan yang tidak berlaku dan data belum lengkap memerlukan koreksi. Arahkan ke terima-kasih jika berhasil. |
+| `kirimDU` · 17 | Pemegang token publik atau pengaju Member | token, filledAt, biodata dan grup anak, orang tua hanya untuk keluarga baru | Verifikasi sesi pengaju jika terikat ke portal, cek daftar anak, grup Balita dan versi isian. Pertahankan identitas serta grup pribadi pada pengajuan keluarga lama. Kembali ke portal atau halaman terima kasih. |
 
 ## `src/app/(user)/isi/[token]/actions.ts`
 
 | Fungsi dan baris | Izin | Masukan | Hasil dan kondisi |
 |---|---|---|---|
-| `submitIsian` · 12 | Pemegang token orang tua/referensi | token dan jawaban formulir | Tolak token tidak ditemukan atau sudah terisi. Simpan jawaban individu/referensi dan respons versi. Kembalikan FormState. |
+| `submitIsian` · 16 | Penerima undangan individu atau referensi | token dan jawaban | Cocokkan peran serta keluarga untuk undangan individu Member. Ubah penanda terisi sekali saja dan simpan respons berversi dalam satu transaksi. |
 
 ## `src/app/(user)/pendaftaran/actions.ts`
 
 | Fungsi dan baris | Izin | Masukan | Hasil dan kondisi |
 |---|---|---|---|
-| `submitPendaftaran` · 16 | Publik | keputusan, vm opsional, bidang pendaftaran sesuai keputusan, paymentProof opsional | Simpan pendaftaran beserta jawaban versi. Keputusan lanjut membuat isian orang tua, anak dan referensi. File disimpan sebelum transaksi. Kembalikan FormState. |
+| `submitPendaftaran` · 21 | Keluarga baru atau pengaju Member | keputusan, vm, pilihan anak, data versi dan bukti opsional | Kunci Visi Misi, cek pengaju dan periode. Saat lanjut, simpan sedikitnya satu anak bertanda Ya dan pilihan saudara. Simpan bukti setelah pemeriksaan pengajuan ganda. |
 
 ## `src/app/(user)/visi-misi/actions.ts`
 
 | Fungsi dan baris | Izin | Masukan | Hasil dan kondisi |
 |---|---|---|---|
-| `submitVisiMisi` · 7 | Publik | Bidang versi aktif visi-misi | Validasi, buat baris Visi Misi dan rekam jawaban versi dalam transaksi. Kembalikan FormState. |
+| `submitVisiMisi` · 11 | Publik atau orang tua Member | data Visi Misi, orang atau periodMember | Sesi menentukan keluarga dan pengaju. Cek periode aktif serta pengajuan sebelumnya. Transaksi menyimpan satu Visi Misi per keluarga dan periode, berikut jawaban berversi. |
 
 ## `src/app/admin/absensi/actions.ts`
 
@@ -63,7 +63,7 @@ BPE mengacu ke peran portal `karyawan`. Panel desktop memeriksa akses kelompok A
 | Fungsi dan baris | Izin | Masukan | Hasil dan kondisi |
 |---|---|---|---|
 | `buatDU` · 17 | BPE/admin | id pendaftaran | Syarat status diterima. Isi awal data keluarga, abaikan konflik rekaman lama. |
-| `aktifkanDU` · 28 | BPE/admin | duId, reviewFamily, reviewedAt, origin | Baca pilihan grup setiap orang dari daftar ulang yang tersimpan. Periksa ulang isian yang ditinjau, status aktif serta tipe grup sesuai orangnya dan status keanggotaan. Panggil activateRegistration dengan ID petugas. Kembalikan hasil ke keluarga terkait pada daftar bila origin bernilai daftar-ulang, atau ke detail pendaftaran. Perbaikan akses akun orang tua memakai reviewFamily bernilai provision-active. |
+| `aktifkanDU` · 28 | BPE/admin | duId, reviewFamily, reviewedAt, origin | Periksa status, grup, periode dan identitas. Pada pengajuan Member, keluarga sudah terikat. Aktivasi memakai kembali keluarga dan hanya memproses anak yang dipilih beserta pendamping. Perbaikan akses login lama terpisah dan tidak dapat dipanggil untuk pengajuan Member. |
 
 ## `src/app/admin/pendaftaran/actions.ts`
 

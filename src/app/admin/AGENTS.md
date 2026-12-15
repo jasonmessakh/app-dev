@@ -9,3 +9,7 @@ Ikuti AGENTS.md di akar proyek. Untuk layar administrasi, gunakan [Pedoman UI/UX
 3. Absensi di folder ini menghubungkan sesi dengan registration_sk_id. Pertahankan indeks unik per pendaftaran/sesi dan hak hapus khusus admin. Perubahan CSV harus menguji header, BOM, nilai kosong, karakter kutip dan guard ekspor.
 
 4. Gunakan src/app/admin/ui.tsx bersama StaffShell. Jika menambah navigasi, periksa pemilih layanan serta menu seluler; sertakan pemanggilan URL langsung saat uji izin.
+
+## Peninjauan pengajuan Member
+
+Pada Visi Misi dan detail pendaftaran, arahkan keluarga lama ke portal dan undangan individu ke penerimanya sendiri. Panel aktivasi tidak boleh mengganti ID keluarga pengaju, memilih ulang grup pribadi orang tua atau melengkapi login melalui alur anak tambahan. Uji peninjauan di layar HP dan desktop. [Skenario Tahap 0](../../../docs/qa/tahap-0.md).

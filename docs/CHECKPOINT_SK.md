@@ -1,4 +1,9 @@
 # Checkpoint Codex | Pendaftaran SK dan aktivasi keluarga
+
+## Ketentuan aktif per 15 Desember 2026
+
+[Checkpoint Tahap 0](qa/tahap-0.md) memperbarui alur pendaftaran keluarga lama, pilihan grup dan sandi aktivasi. Gunakan portal Member untuk penambahan anak. Aktivasi mempertahankan akun serta grup pribadi dan menambahkan pendamping sesuai kebijakan grup anak. Catatan bertanggal sebelumnya merupakan riwayat pekerjaan.
+
 Tanggal 30 November 2026. Tahap 1. Basis rilis Eunike SuperApp 2027 HR.
 
 ## Status source
@@ -63,9 +68,9 @@ Sepuluh pendaftaran sintetis untuk mencoba alur ini tersedia melalui `npm run db
 
 ## Pembaruan akses orang tua, 1 Desember 2026
 
-Aktivasi dari detail daftar ulang membuat atau menautkan satu akun Member per orang tua yang tercantum. Sistem memeriksa email pribadi, nama, profil dan relasi keluarga. Jika profil Staff yang cocok sudah tertaut ke akun aktif, sistem menambahkan peran Anggota ke profil tersebut. Hash sandi, kewajiban ganti sandi dan peran kerja yang sudah ada tetap berlaku. Petugas BPE menangani semua cabang melalui panel Admin.
+Untuk keluarga baru, aktivasi memeriksa identitas setiap orang tua, membuat akun baru jika perlu dan mempertahankan akun Staff yang sudah cocok. Pada pendaftaran tambahan untuk keluarga lama, proses memakai ID keluarga yang sama tanpa membuat login.
 
-Pada pertemuan penyambutan, sampaikan alamat `/masuk/member` dan instruksi menggunakan email masing-masing. Untuk akun baru, sandi awal memakai delapan digit tanggal lahir orang tua sesuai urutan DDMMYYYY. Login pertama mewajibkan sandi baru. Untuk akun lama gunakan sandi yang biasa dipakai. Sistem tidak mengirim pengumuman otomatis.
+Pada pertemuan penyambutan, sampaikan alamat `/masuk/member` dan instruksi menggunakan email masing-masing. Untuk akun baru, sandi awal memakai tanggal lahir orang tua sesuai urutan MM-DD-YYYY. Login pertama mewajibkan sandi baru. Untuk akun lama gunakan sandi yang biasa dipakai. Sistem tidak mengirim pengumuman otomatis.
 
 Jika email ayah dan ibu sama, akun lama nonaktif, atau informasi identitas bertentangan, aktivasi dibatalkan dalam transaksi yang sama. Keluarga dapat memperbaiki daftar ulang berstatus terisi. Untuk keluarga yang sudah aktif sebelum pembaruan, BPE dapat menggunakan **Periksa dan lengkapi akses Member orang tua** pada detail pendaftaran; proses ini tidak menyentuh grup, anak atau komitmen. Riwayat yang memerlukan koreksi identitas perlu direkonsiliasi lebih dulu.
 
@@ -73,6 +78,6 @@ Berkas utama adalah `src/lib/member-provisioning.ts`, `src/lib/member-password.t
 
 ## Grup per anggota keluarga, 2 Desember 2026
 
-Melalui tautan daftar ulang, keluarga memilih satu atau beberapa grup aktif untuk setiap orang tua dan anak yang dicantumkan, sampai empat anak. Pilihan ditampilkan menurut jenis grup dan disimpan per biodata di `daftar_ulang.data`. BPE membuka **Tinjau dan aktifkan**, memeriksa pilihan setiap orang dan mencocokkan keluarga. Aktivasi mencatat pilihan pada `profile_group` menggunakan masing-masing ID profil, termasuk profil keluarga lama yang cocok. Penugasan pengurus dan pendamping yang sudah ada dipertahankan. Setelah migrasi status, keanggotaan Cuti, Lulus dan Nonaktif memerlukan pemeriksaan petugas. Katalog resmi memisahkan empat tipe untuk orang tua dan tiga tipe untuk anak. [Katalog, impor dan status](modules/group.md).
+Pada formulir daftar ulang, pilih satu atau beberapa grup aktif SK Anak Balita untuk setiap anak yang didaftarkan. Keluarga baru juga memilih grup pribadi orang tua. BPE memeriksa pilihan sebelum mengaktifkan keluarga.
 
 Daftar ulang lama berstatus terisi yang belum memuat grup harus dilengkapi kembali oleh keluarga dari tautan yang sama. Untuk keluarga yang sudah aktif, petugas dapat memeriksa akses login orang tua melalui **Periksa akses**. [Panduan operasional dan skenario uji](modules/aktivasi.md) · [Data contoh grup](CHECKPOINT_DATA_DEMO.md).

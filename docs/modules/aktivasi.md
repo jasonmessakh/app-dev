@@ -1,11 +1,17 @@
 # Daftar ulang, keluarga dan aktivasi SK
 
+## Pengajuan dari portal Member
+
+[Aturan Tahap 0](../qa/tahap-0.md) berlaku untuk pengajuan melalui Pendaftaran Anak. BPE mengirim tautan portal. Hanya pengaju yang dapat mengisi daftar ulang, dengan pilihan anak sesuai pendaftaran. Keluarga dan pengaju ditentukan oleh relasi yang telah diverifikasi. Panel menampilkan grup anak dan keterangan pendamping. Tidak ada pilihan untuk mengganti keluarga atau memperbaiki akses pada pengajuan Member ini. Pilih **Lihat aktivasi** untuk data yang sudah aktif.
+
+Aktivasi pada keluarga lama mempertahankan akun, sandi, peran dan grup pribadi orang tua. Sistem tidak membuat akun untuk anak. Pilihan grup pribadi orang tua yang tersimpan pada formulir lama diabaikan ketika keluarga yang ada dipakai kembali. Keluarga baru menggunakan alur publik di bawah.
+
 Keluarga memilih grup melalui formulir daftar ulang. BPE atau Super Admin memeriksa data satu keluarga dari halaman **Daftar Ulang** atau dari detail pendaftaran. Akun orang tua, profil, relasi keluarga, keanggotaan grup dan komitmen anak diproses dalam satu transaksi saat aktivasi.
 
 ## Mengisi formulir keluarga
 
-1. Setelah pendaftaran diterima, BPE membuat formulir dan menyampaikan tautan `/daftar-ulang/[token]` kepada keluarga. Pada detail pendaftaran yang belum aktif, pilih **Salin tautan keluarga** di samping **Kirim WA**. Untuk latihan, buka tautan demo pada jendela privat sebagai keluarga. Periksa nama, email pribadi dan tanggal lahir orang tua serta data anak yang didaftarkan.
-2. Pada biodata ayah, ibu dan setiap anak yang dicantumkan, centang minimal satu grup aktif untuk orang tersebut. Formulir menampung maksimal empat anak. Satu orang boleh memilih beberapa grup. Pilihan orang tua berasal dari KTB Kelompok, KBK 1, KBK 2 dan SK Turra Orangtua. Pilihan anak berasal dari SK Anak Balita, SK Anak Kecil dan SK Anak Besar. [Rincian master, urutan dan jumlah pilihan](group.md).
+1. Untuk keluarga baru yang diterima, BPE membuat formulir dan membagikan tautan `/daftar-ulang/[token]` dari detail pendaftaran. Periksa nama, email pribadi dan tanggal lahir setiap orang tua yang dicantumkan.
+2. Pilih minimal satu grup aktif untuk setiap orang yang didaftarkan. Orang tua keluarga baru dapat memilih KTB Kelompok, KBK 1, KBK 2 atau SK Turra Orangtua. Anak hanya dapat memilih SK Anak Balita saat masuk. [Master grup](group.md).
 3. Kirim formulir. Selama statusnya **terisi**, keluarga dapat membuka tautan yang sama untuk mengubah pilihan. Jika grup sudah dinonaktifkan atau dihapus, pilih kembali dari daftar aktif. Jika tab lain sudah menyimpan perubahan lebih dahulu, buka data terbaru sebelum mengirim lagi.
 
 ## Mengaktifkan keluarga
@@ -13,16 +19,16 @@ Keluarga memilih grup melalui formulir daftar ulang. BPE atau Super Admin memeri
 1. Di **Admin → Daftar Ulang**, pilih **Tinjau dan aktifkan** pada baris berstatus **terisi**. Periksa nama, alamat dan daftar grup pada masing-masing biodata. Jika ada beberapa kandidat keluarga, cocokkan identitas sebelum memilih keluarga lama atau mengonfirmasi keluarga baru.
 2. Jika daftar ulang lama belum memuat grup per orang, minta keluarga membuka kembali tautannya untuk melengkapi data. Lakukan hal yang sama ketika grup yang tersimpan sudah tidak tersedia atau tipenya tidak sesuai dengan biodata orang tersebut. BPE mengaktifkan pilihan yang dikirim keluarga.
 3. Klik **Aktifkan daftar ulang**. Periksa status dan pesan hasil untuk keluarga itu. Bila formulir berubah sejak panel dibuka, tinjau isian terbaru. Jika identitas atau status keanggotaan bertentangan, lakukan pemeriksaan sesuai pesan sebelum mencoba lagi.
-4. Untuk keluarga yang sudah aktif dan akses orang tuanya perlu dilengkapi, pilih **Periksa akses** lalu **Periksa dan lengkapi akses Member orang tua**. Aksi ini memeriksa akun orang tua. Keanggotaan grup lama tidak diisi secara otomatis melalui perbaikan akses.
+4. Fitur **Periksa akses** tersedia untuk melengkapi identitas pada data aktif lama yang bukan pengajuan anak tambahan. Perbaikan tersebut terpisah dari pendaftaran anak melalui portal dan tidak mengganti grup.
 
 ## Data dan aturan bisnis
 
 | Bagian | Perilaku |
 |---|---|
-| Isian dan master grup | `daftar_ulang.data` menyimpan array ID grup pada `suami.groupIds`, `istri.groupIds` dan setiap `anak[n].groupIds`. Sistem memeriksa kembali status aktif grup dan UUID tipe yang diizinkan untuk setiap biodata saat formulir dikirim dan saat BPE mengaktifkan keluarga. |
-| Pencocokan keluarga | Tepat satu keluarga dengan kedua nama orang tua dan kontak yang cocok dapat dipilih otomatis. Kondisi lainnya memerlukan keputusan BPE. Nama dan tanggal lahir dipakai saat mencocokkan anak lama. Identitas anak yang ambigu perlu diperiksa. |
-| Orang tua dan login | Setiap orang tua yang tercantum memerlukan email pribadi. Akun baru wajib mengganti sandi awal DDMMYYYY pada login pertama. Jika identitas Staff cocok, sistem menambahkan peran Anggota pada profil yang sama dan mempertahankan ID, sandi, serta peran kerjanya. Anak mendapatkan profil keluarga tanpa login Member melalui aktivasi ini. |
-| Keanggotaan | Untuk setiap orang, aktivasi menambahkan pasangan ID profil dan ID grup pilihannya ke `profile_group` dengan `status=Aktif` dan `isAnggota=true`. Profil orang tua atau anak lama yang cocok juga memperoleh pilihannya. Pasangan Aktif yang sudah ada memakai relasi yang sama. Grup lain beserta penugasan pengurus dan pendamping tetap tersimpan. Relasi pilihan dengan status lain memerlukan pemeriksaan dan transaksi dibatalkan. |
+| Isian dan master grup | `daftar_ulang.data` menyimpan pilihan di `anak[n].groupIds` untuk setiap anak yang didaftarkan. Keluarga baru juga mengisi `suami.groupIds` atau `istri.groupIds` sesuai orang tua yang tercantum. Sistem memeriksa status aktif grup dan tipe yang diizinkan saat pengiriman dan aktivasi. |
+| Pencocokan keluarga | Pengajuan Member memakai ID keluarga dari Visi Misi. Pada data publik atau lama, BPE meninjau kandidat hasil pencocokan identitas. Periksa data ambigu bersama Super Admin. |
+| Orang tua dan login | Setiap orang tua yang tercantum memerlukan email pribadi. Akun baru wajib mengganti sandi awal MM-DD-YYYY pada login pertama. Jika identitas Staff cocok, sistem menambahkan peran Anggota pada profil yang sama dan mempertahankan ID, sandi, serta peran kerjanya. Anak mendapatkan profil keluarga tanpa login Member melalui aktivasi ini. |
+| Keanggotaan | Terapkan grup terpilih pada anak dan, untuk keluarga baru, pada orang tua. Jaga peran lain yang telah ada. Status Cuti, Lulus atau Nonaktif tidak dipulihkan otomatis. |
 | Komitmen dan hasil | Nominal positif untuk anak yang baru ditambahkan menghasilkan komitmen `persembahan` pada semester berjalan. Keberhasilan menulis `familyID`, `activatedAt` dan `activatedBy` serta mengubah status daftar ulang menjadi aktif. Konflik menghentikan transaksi sebelum perubahan keluarga diterbitkan. |
 
 Menurut catatan pemetaan sebelumnya, berkas rujukan Xano `registration_sk_daftarUlangr.xs` mendefinisikan tabel `RegistrationSKOldMember`. Kolom `groupSuami`, `groupIstri` dan `groupAnak1` sampai `groupAnak4` menunjukkan pilihan terpisah per orang. Di SuperApp, tiap pilihan disimpan sebagai ID grup lokal dan diterapkan ke profil oleh layanan aktivasi. Berkas Xano tersebut menjelaskan struktur data dan tampilan tersimpan. Ekspor asli Xano tidak disertakan dalam ZIP ini. Untuk memeriksa urutan aksi API lama, gunakan ekspor endpoint dari sistem asal.
@@ -55,7 +61,7 @@ Sesudah aktivasi, BPE dan Super Admin dapat menemukan orang yang sama pada [Mana
 
 Tabel keluarga yang diterima dapat diurutkan menurut pasangan, SK, status, tanggal pengisian dan tanggal aktivasi. Pada panel peninjauan, **Urutkan** menyusun biodata per orang berdasarkan peran, nama, email, tanggal lahir atau grup pilihan. Urutan tampilan tidak mengubah data keluarga yang diajukan atau hasil pencocokan.
 
-Pada basis latihan baru, pendaftaran fiktif 09 dan 10 menggunakan sandi awal privat instalasi untuk empat alamat orang tua yang sudah ditetapkan. Operator mengambilnya sesuai [panduan akun demo lokal](../DEMO_TESTING_2027.md#akun-dan-pintu-masuk). Pengelola tetap mengaktifkan daftar ulang sebelum orang tua masuk. Lihat [skenario akun demo SK](pendaftaran-sk.md#latihan-operator-dengan-data-2027).
+Pada basis latihan, akun orang tua baru yang memenuhi kondisi khusus data sintetis memakai sandi privat instalasi. Kasus 10 mewakili keluarga yang sudah ada. Menambah anak tidak membuat akun untuk orang tua tersebut. Uji login keluarga lama dengan akun Member yang memang sudah tersedia.
 
 ## Tampilan Admin, Desember 2026
 
@@ -71,4 +77,4 @@ Penempatan otomatis mensyaratkan anak terhubung tepat satu kali ke keluarga pili
 
 ## Pilihan KTB Kelompok saat pendaftaran ulang
 
-Formulir menerima maksimal satu KTB Kelompok per orang. Saat memilih grup untuk satu orang tua, periksa apakah profil sudah mempunyai keanggotaan atau penugasan pengurus aktif pada KTB Kelompok yang aktif. Satu profil memperoleh satu slot untuk tipe tersebut. Jika pilihan KTB keluarga lama bertabrakan dengan penempatan aktif, transaksi aktivasi berhenti tanpa mengubah keluarga. BPE dapat meminta keluarga memilih KTB lama atau mengelola perpindahan terlebih dahulu pada `/admin/group`. Periksa pula apakah penugasan pengurus memerlukan keputusan Super Admin. Pilihan grup orang lain dalam keluarga diperiksa berdasarkan profil masing-masing. [Aturan relasi](group.md#penempatan-ktb-kelompok).
+Keluarga baru dapat memilih maksimal satu KTB Kelompok per orang tua. Saat menambah anak pada keluarga lama, gunakan Manajemen Grup untuk perubahan KTB yang terpisah. Penempatan aktif sebagai anggota atau pengurus tetap dibatasi pada satu KTB.

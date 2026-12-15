@@ -1,11 +1,14 @@
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { db } from "../db";
-import { family, group, profile, profileFamily, profileGroup, registrationSK, users } from "../db/schema";
+import { family, group, profile, profileFamily, profileGroup, registrationSK } from "../db/schema";
 import { daftarUlang, persembahan } from "../db/schema-admin";
 import { periodeDari } from "./periode";
 import { MemberIdentityIssue, provisionParents } from "./member-provisioning";
 import { familyRosterCtes } from "../group-management/family-roster";
 import { isKtbMembershipConflict, selectsMultipleKtb } from "./ktb-membership";
+import { applicationOwner, parentHousehold, previousApplication, submittedPeriod } from "./sk-household";
+import { sameChildren } from "./sk-children";
+import { prefillDU } from "./daftar-ulang";
 import { matchFamily } from "./sk-family-match";
 import { isRegistrationTypeAllowed, readGroupIds } from "./sk-groups";
 import type { DUChild, DUData, DUPerson } from "./daftar-ulang";
@@ -28,6 +31,8 @@ export async function activateRegistration(duId: string, actorId: string, review
     registrationId = reg.id;
     const d = du.data as unknown as DUData;
     const issue = (code: string) => ({ registrationId: reg.id, issue: code });
+    const link = await applicationOwner(tx, reg.id);
+    if (legacyAccess && (link || reg.isMember)) return issue("review");
     if (legacyAccess && du.familyID) {
       await provisionParents(tx, d, reg.id, du.familyID, true);
       return {registrationId: reg.id, issue: null};
@@ -36,8 +41,14 @@ export async function activateRegistration(duId: string, actorId: string, review
       return issue("data-changed");
     }
     if (!d.suami || !d.istri || !Array.isArray(d.anak)) return issue("parent-data");
-    const match = await matchFamily(tx, d);
-    let familyId = match.automatic;
+    // A portal registration is permanently bound to the verified family, never to a name or a contact match.
+    if (link) {
+      const household = await parentHousehold(tx, link.owner);
+      if (!household || household.id !== link.familyId) return issue("family-companion");
+      if (!sameChildren((await prefillDU(reg.id, tx)).anak, d.anak)) return issue("child");
+    }
+    const match = link ? { automatic: link.familyId, review: false } : await matchFamily(tx, d);
+    let familyId: string | null = match.automatic;
     if (reviewFamily.startsWith("auto:")) {
       if (reviewFamily.slice(5) !== match.automatic) return issue("review");
     } else if (match.review) {
@@ -49,8 +60,33 @@ export async function activateRegistration(duId: string, actorId: string, review
         familyId = selected.id;
       }
     } else if (reviewFamily && reviewFamily !== (familyId ?? "new")) return issue("review");
+    if (reg.isMember && !familyId) return issue("review");
     const existing = Boolean(familyId);
-    const people = [d.suami, d.istri, ...d.anak].filter(person => person?.fullName?.trim());
+    if (familyId && reg.periode) {
+      const [prior] = link ? [] : await tx.execute<{id: string | null}>(sql`SELECT ${submittedPeriod} AS id FROM registration_sk r WHERE r.id=${reg.id}`);
+      const period = { id: link?.period ?? prior?.id ?? null, label: reg.periode };
+      if (await previousApplication(tx, familyId, period, reg.id)) return issue("period");
+    }
+    if (existing && !link) {
+      // Legacy, unbound applications may be reconciled by BPE only against confirmed parents.
+      const parents = await tx.execute<{ role: string; name: string; birthday: string | null; email: string | null }>(sql`
+        WITH ${sql.raw(familyRosterCtes)}
+        SELECT fp.parent_role AS role, p.full_name AS name, p.birthday::text, coalesce(a.email,p.profile_email) AS email
+        FROM family_parents fp JOIN profile p ON p.id=fp.parent_id LEFT JOIN auth_account a ON a.profile_id=p.id
+        WHERE fp.family_id=${familyId}`);
+      const normalize = (value: string) => value.trim().toLowerCase().replace(/\s+/g, " ");
+      const provided = [["ayah", d.suami], ["ibu", d.istri]] as const;
+      if (!parents.length || !provided.some(([, p]) => p.fullName?.trim())) return issue("identity");
+      for (const [role, person] of provided) {
+        if (!person.fullName?.trim()) continue;
+        const saved = parents.find(p => p.role === role);
+        if (!saved?.name || normalize(person.fullName) !== normalize(saved.name) ||
+            (saved.birthday && person.birthDate && person.birthDate !== saved.birthday) ||
+            (saved.email && person.email && normalize(saved.email) !== normalize(person.email))) return issue("identity");
+      }
+    }
+    const people = (existing ? d.anak : [d.suami, d.istri, ...d.anak]).filter(person => person?.fullName?.trim());
+    if (existing && !people.length) return issue("child");
     const selections = new Map<DUPerson | DUChild, string[]>();
     const targetGroups = new Set<string>();
     for (const person of people) {
@@ -94,29 +130,21 @@ export async function activateRegistration(duId: string, actorId: string, review
       familyId = created.id;
     }
     const resolved: { person: DUPerson | DUChild; profileID: string }[] =
-      await provisionParents(tx, d, reg.id, familyId, existing);
+      existing ? [] : await provisionParents(tx, d, reg.id, familyId, false);
     for (const { person: child, profileID } of children) {
       if (profileID) {
         resolved.push({ person: child, profileID });
         continue;
       }
-      // A child's contact email can be a parent's. A child does not receive a login account.
+      // A contact on a child's form never creates a user or a login. Shared addresses stay in the form.
       const email = (child.email || "").trim().toLowerCase();
-      let userID: string | null = null;
       const [reserved] = email ? await tx.execute(sql`SELECT 1 FROM auth_account WHERE lower(trim(email))=${email}
-        UNION ALL SELECT 1 FROM profile WHERE lower(trim(profile_email))=${email} LIMIT 1`) : [];
-      if (email && !reserved) {
-        const names = await tx.select({id:users.id}).from(users).where(sql`lower(trim(${users.email}))=${email}`);
-        if (!names.length) userID = (await tx.insert(users).values({email}).returning({id:users.id}))[0].id;
-        else if (names.length === 1) {
-          const [claimed] = await tx.select({id:profile.id}).from(profile).where(eq(profile.userID,names[0].id));
-          if (!claimed) userID = names[0].id;
-        }
-      }
+        UNION ALL SELECT 1 FROM profile WHERE lower(trim(profile_email))=${email}
+        UNION ALL SELECT 1 FROM "user" WHERE lower(trim(email))=${email} LIMIT 1`) : [];
       const [pr] = await tx.insert(profile).values({
         fullName: child.fullName, firstName: child.firstName || null, lastName: child.lastName || null, gender: child.gender || null,
-        birthday: tgl(child.birthDate), agama: "Kristen", profileHP: child.hp || null, profileEmail: userID ? email : null,
-        alamatRumah: d.address || null, gereja: d.gereja || null, isMember:true, isRoleChild:true, userID,
+        birthday: tgl(child.birthDate), agama: "Kristen", profileHP: child.hp || null, profileEmail: email && !reserved ? email : null,
+        alamatRumah: d.address || null, gereja: d.gereja || null, isMember:true, isRoleChild:true,
       }).returning({id:profile.id});
       await tx.insert(profileFamily).values({profileID:pr.id, familyID:familyId, familyRoleName:"Anak"});
       resolved.push({ person: child, profileID: pr.id });

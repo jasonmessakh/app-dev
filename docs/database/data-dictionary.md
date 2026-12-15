@@ -1,6 +1,6 @@
 # Kamus data fisik
 
-Sumber metadata: `drizzle/meta/0008_snapshot.json`. Tipe, nullability, default, indeks dan constraint mengikuti snapshot. Kolom tanpa default ditandai dengan tanda pisah. Lihat migrations.md untuk kedua view SQL.
+Sumber metadata: `drizzle/meta/0009_snapshot.json`. Tipe, nullability, default, indeks dan constraint mengikuti snapshot. Kolom tanpa default ditandai dengan tanda pisah. Lihat migrations.md untuk kedua view SQL.
 
 Enum `role_kelompok` = `member`, `staff`, `admin`.
 
@@ -1216,12 +1216,12 @@ Deklarasi `src/db/schema.ts`.
 | `nama_ayah` | `text` | wajib | — |  |
 | `wa_ayah` | `text` | wajib | — |  |
 | `email_ayah` | `text` | wajib | — |  |
-| `tgl_lahir_ayah` | `date` | wajib | — |  |
+| `tgl_lahir_ayah` | `date` | opsional | — |  |
 | `nama_ibu` | `text` | wajib | — |  |
 | `wa_ibu` | `text` | wajib | — |  |
 | `email_ibu` | `text` | wajib | — |  |
-| `tgl_lahir_ibu` | `date` | wajib | — |  |
-| `tgl_anniversary` | `date` | wajib | — |  |
+| `tgl_lahir_ibu` | `date` | opsional | — |  |
+| `tgl_anniversary` | `date` | opsional | — |  |
 | `pilih_sk_id` | `uuid` | opsional | — |  |
 | `nama_anak` | `text` | wajib | — |  |
 | `tgl_lahir_anak` | `date` | wajib | — |  |
@@ -1243,3 +1243,9 @@ Deklarasi `src/db/schema.ts`.
 | `beribadah_di` | `text` | opsional | — |  |
 | `status` | `text` | wajib | `'baru'` |  |
 | `registration_sk_id` | `uuid` | opsional | — |  |
+| `family_id` | `uuid` | opsional | — |  |
+| `owner_profile_id` | `uuid` | opsional | — |  |
+| `period_id` | `uuid` | opsional | — |  |
+
+- Unique index `visi_misi_family_period_uq` menggunakan btree (family_id, period_id)
+- Check `visi_misi_member_context` `num_nonnulls("visi_misi"."family_id", "visi_misi"."owner_profile_id", "visi_misi"."period_id") IN (0,3)`

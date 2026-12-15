@@ -9,6 +9,7 @@ import { db } from "../../../../db";
 import { registrationSK, registrationSKChildren, registrationSKParents, registrationSKReference } from "../../../../db/schema";
 import { authAccount, interviewSchedule } from "../../../../db/schema-auth";
 import { attendanceRecord, attendanceSession, daftarUlang } from "../../../../db/schema-admin";
+import { applicationOwner, registrationHome } from "@/lib/sk-household";
 import { buatDU } from "../../daftar-ulang/actions";
 import { ActivationPanel } from "../../daftar-ulang/activation-panel";
 import { CopyFamilyLink } from "../../daftar-ulang/copy-family-link";
@@ -47,8 +48,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       .innerJoin(attendanceSession, eq(attendanceSession.id, attendanceRecord.sessionId)).where(eq(attendanceRecord.registrationSKID, id)).orderBy(asc(attendanceSession.startsAt)),
     loadWaTemplates(),
   ]);
+  const link = await applicationOwner(db, id);
   const daftar = await getAnswers("registration_sk", id);
   const [du] = await db.select().from(daftarUlang).where(eq(daftarUlang.registrationSKID, id));
+  const duLink = link ? appUrl() + registrationHome : `${appUrl()}/daftar-ulang/${du?.token}`;
   const query = await searchParams;
   const issue = query.activation;
   const ortu: [string, string | null, string | null][] = [["Ayah", reg.fullNameHusband, reg.hpHusband], ["Ibu", reg.fullNameWife, reg.hpWife]];
@@ -126,14 +129,14 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             <Card title="Daftar Ulang" action={du ? <Badge v={du.status} /> : undefined}>
               {!du ? (
                 <form action={buatDU}><input type="hidden" name="id" value={id} />
-                  <p className="mb-3 text-sm text-gray-500">Form terisi otomatis dari data pendaftaran. Cukup diisi Ayah atau Ibu.</p>
+                  <p className="mb-3 text-sm text-gray-500">{link ? "Hanya pengaju di portal Member yang dapat melengkapi data anak." : "Form terisi otomatis dari data pendaftaran. Cukup diisi Ayah atau Ibu."}</p>
                   <button className={`${btnCls} w-full`}>Buat form daftar ulang</button></form>
               ) : (
                 <div className="space-y-3 text-sm">
-                  {du.status !== "aktif" && <CopyFamilyLink path={`${appUrl()}/daftar-ulang/${du.token}`} />}
+                  {du.status !== "aktif" && <CopyFamilyLink path={duLink} />}
                   {du.status !== "aktif" && ortu.map(([siapa, nama, hp]) => {
                     const wa = waLink(hp, renderTemplate(templates.daftar_ulang, {
-                      nama: nama ?? "", tautan: `${appUrl()}/daftar-ulang/${du.token}`,
+                      nama: nama ?? "", tautan: duLink,
                     }));
                     return (
                       <div key={siapa} className="flex items-center justify-between gap-2">
@@ -151,7 +154,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             {!penerima.length ? <p className="text-sm text-gray-600">Pendaftar memilih menunda / tidak lanjut, jadi tidak ada link form.</p> : (
               <ul className="space-y-3">{orderedRecipients.map((p) => {
                 const wa = waLink(p.hp, renderTemplate(templates[p.action], {
-                  nama: p.name, pasangan, tautan: `${appUrl()}/isi/${p.token}`,
+                  nama: p.name, pasangan, tautan: link && p.action === "individu" ? appUrl() + registrationHome + "?individu=" + p.key : `${appUrl()}/isi/${p.token}`,
                 }));
                 return (
                   <li key={p.key} className="flex items-center justify-between gap-2 text-sm">

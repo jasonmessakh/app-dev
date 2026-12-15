@@ -39,7 +39,7 @@ export const pendaftaranForm: FormDef = {
       { name: "paymentProof", label: "Upload Bukti Pembayaran", type: "file",
         showIf: { name: "payment", equals: "Ya dan saya bisa lampirkan bukti transfer melalui form ini" } },
     ]},
-    { title: "Data Anak", description: "Isi minimal anak 1. Anak 2–4 jika ada.", fields: [1, 2, 3, 4].flatMap(anak) },
+    { title: "Data Anak", description: "Isi hingga empat anak. Pilih Ya untuk setiap anak yang didaftarkan dan Tidak untuk saudara yang hanya dicatat.", fields: [1, 2, 3, 4].flatMap(anak) },
     { title: "Informasi Lainnya", fields: [
       { name: "marriageDate", label: "Tanggal Pernikahan", type: "date", required: true },
       { name: "address", label: "Alamat Lengkap Rumah (lengkap dengan kota dan kode pos)", type: "textarea", required: true },

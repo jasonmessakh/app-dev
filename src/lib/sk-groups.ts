@@ -27,8 +27,6 @@ export const registrationTypeIds: Record<GroupAudience, readonly string[]> = {
   ],
   child: [
     "9d34d017-c04f-4d81-b670-d7ab6d2068cd", // SK Anak Balita
-    "bd5ba3eb-9315-4d77-9e55-f34e6cf6602c", // SK Anak Kecil
-    "c765e554-95c6-4a54-a250-c0bdaff60716", // SK Anak Besar
   ],
 };
 

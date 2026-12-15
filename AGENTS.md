@@ -1,5 +1,13 @@
 # Eunike SuperApp 2027
 
+## Tahap 0 · Pendaftaran Anak
+
+Baca [keputusan aktif, pemetaan dan hasil uji](docs/qa/tahap-0.md) sebelum mengubah penerimaan SK, keluarga, aktivasi atau pendamping. Untuk keluarga lama, pakai **Portal Member → Pendaftaran Anak**. Baca keluarga dari relasi orang tua terverifikasi dalam sesi. Satu periode SK mengizinkan satu pengajuan per keluarga. Pengirim Visi Misi pertama melanjutkan, pasangan memantau. Undangan individu tetap milik masing-masing orang tua.
+
+Pertahankan pilihan per anak, termasuk dua anak yang didaftarkan bersamaan dan saudara yang hanya dicatat. Usia di bawah lima tahun hanya informasi. Aktivasi anak tambahan tidak membuat login, keluarga atau orang tua baru, tidak mengubah sandi dan grup pribadi, serta mengikuti pengaturan pendamping admin. Jaga riwayat grup dan absensi. Akun Member baru pada aktivasi pertama berupa akses pribadi per orang tua, dengan sandi awal MM-DD-YYYY yang wajib diganti.
+
+Uji `npm run test:sk:db` dan `npm run test:sk:household-ui` pada data sintetis setelah migrasi 0009 dan impor grup. Alur lengkap untuk keluarga lama masih dalam pengembangan dan bahan diskusi. Parent Control, revisi berikutnya dan persiapan staging memiliki lingkup tersendiri.
+
 **Koreksi izin oleh Atasan 1.** [Alur operator, contoh saldo minus dan rekap HRD](docs/qa/koreksi-izin-atasan.md).
 
 Untuk setiap perubahan tampilan Admin, termasuk saat diakses dari ponsel, ikuti [buku panduan UI/UX Admin](docs/ui-ux/Pedoman_UI_UX_Admin.md). Gunakan contoh komponen pada bagian 3 dan 4. Catat pemeriksaan peran, rute, interaksi dan ukuran layar pada [catatan implementasi](docs/qa/implementasi-pedoman-admin.md). Pedoman merek yayasan mengatur formulir publik dan portal Member/Staff.

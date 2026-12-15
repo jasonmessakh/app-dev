@@ -62,19 +62,20 @@ test("keluarga baru dan lama memperoleh grup per orang, termasuk anak kedua dan 
   for (const parent of [dadId, momId]) assert.deepEqual(await companionIds(parent), [childOne]);
   await pool.query("UPDATE profile_group SET is_anggota=false,is_pendamping=true,is_pengurus=true WHERE profile_id=$1 AND group_id=$2", [dadId, fatherGroup]);
 
-  // The father's officer-only assignment already takes his KTB slot. A request
-  // for the other KTB must roll back any child, identity, or membership writes.
-  const conflicting = await registration(["Batal"], dad.hp);
+  // Two KTB groups are rejected on first activation. A repeat application cannot change the parents' groups.
+  const conflict = await registration(["Batal"], dad.hp);
   await pool.query("UPDATE daftar_ulang SET data=jsonb_set(data,'{suami,groupIds}',$2::jsonb) WHERE id=$1",
-    [conflicting, JSON.stringify([motherGroup])]);
-  assert.equal((await run(conflicting, family.id))?.issue, "ktb-membership");
+    [conflict, JSON.stringify([fatherGroup,motherGroup])]);
+  const originalDu = await pool.query("SELECT data FROM daftar_ulang WHERE id=$1", [conflict]);
+  const candidate = originalDu.rows[0].data;
+  candidate.suami = {...person("Baru"), groupIds: [fatherGroup, motherGroup]};
+  candidate.istri = {fullName: ""};
+  await pool.query("UPDATE daftar_ulang SET data=$2 WHERE id=$1", [conflict, candidate]);
+  assert.equal((await run(conflict, "new"))?.issue, "ktb-membership");
   assert.deepEqual(await members(), original);
-  assert.deepEqual((await pool.query("SELECT status,family_id FROM daftar_ulang WHERE id=$1", [conflicting])).rows,
-    [{status:"terisi",family_id:null}]);
   assert.equal((await pool.query("SELECT 1 FROM profile_group WHERE profile_id=$1 AND group_id=$2",[dadId,motherGroup])).rowCount,0);
-  await pool.query("UPDATE daftar_ulang SET data=jsonb_set(data,'{suami,groupIds}',$2::jsonb) WHERE id=$1",
-    [conflicting, JSON.stringify([fatherGroup,motherGroup])]);
-  assert.equal((await run(conflicting, family.id))?.issue, "ktb-membership");
+  const accounts = async () => (await pool.query("SELECT id,profile_id,password_hash,must_change_password FROM auth_account WHERE profile_id=ANY($1::uuid[]) ORDER BY id", [[dadId, momId]])).rows;
+  const before = await accounts();
   const second = await registration(["Satu", "Dua"], "+62 " + dad.hp.slice(1, 5) + "-" + dad.hp.slice(5), true);
   assert.equal((await run(second, "auto:" + randomUUID()))?.issue, "review");
   const results = await Promise.all([run(second, "auto:" + family.id), run(second, "auto:" + family.id)]);
@@ -82,13 +83,14 @@ test("keluarga baru dan lama memperoleh grup per orang, termasuk anak kedua dan 
   let current = await members();
   assert.equal(current.length, 4);
   assert.deepEqual(current.filter(r => r.role !== "Anak"), original.filter(r => r.role !== "Anak"));
-  assert.deepEqual(await groupIds(dadId), [fatherGroup, mixed].sort());
-  assert.deepEqual(await groupIds(momId), [motherGroup, mixed].sort());
+  assert.deepEqual(await accounts(), before);
+  assert.deepEqual(await groupIds(dadId), [mixed]);
+  assert.deepEqual(await groupIds(momId), [motherGroup]);
   assert.deepEqual(await groupIds(firstChildId), [childOne, childExtra].sort());
   for (const parent of [dadId, momId]) assert.deepEqual(await companionIds(parent), [childOne, childExtra, childTwo].sort());
   assert.deepEqual(await groupIds(current.find(k => k.name === "Dua")!.id), [childTwo]);
   assert.deepEqual((await pool.query("SELECT is_anggota,is_pendamping,is_pengurus,status FROM profile_group WHERE profile_id=$1 AND group_id=$2",
-    [dadId, fatherGroup])).rows, [{ is_anggota: true, is_pendamping: true, is_pengurus: true, status: "Aktif" }]);
+    [dadId, fatherGroup])).rows, [{ is_anggota: false, is_pendamping: true, is_pengurus: true, status: "Aktif" }]);
   assert.deepEqual((await pool.query("SELECT jumlah_komitmen_persembahan FROM persembahan WHERE profile_id=$1", [firstChildId])).rows,
     [{jumlah_komitmen_persembahan: 10000}]);
 
@@ -102,11 +104,11 @@ test("keluarga baru dan lama memperoleh grup per orang, termasuk anak kedua dan 
   const duplicate = await registration(["Satu","Satu"], dad.hp);
   assert.equal((await run(duplicate, family.id))?.issue, "child");
   for (const status of ["Cuti", "Lulus", "Nonaktif"]) {
-    await pool.query("UPDATE profile_group SET status=$3,is_anggota=false WHERE profile_id=$1 AND group_id=$2", [momId, motherGroup, status]);
+    await pool.query("UPDATE profile_group SET status=$3,is_anggota=false WHERE profile_id=$1 AND group_id=$2", [momId, childTwo, status]);
     const blocked = await registration(["Ditahan"], dad.hp);
     assert.equal((await run(blocked, family.id))?.issue, "group-membership");
     assert.deepEqual(await members(), current);
-    assert.deepEqual((await pool.query("SELECT status,is_anggota FROM profile_group WHERE profile_id=$1 AND group_id=$2", [momId, motherGroup])).rows,
+    assert.deepEqual((await pool.query("SELECT status,is_anggota FROM profile_group WHERE profile_id=$1 AND group_id=$2", [momId, childTwo])).rows,
       [{ status, is_anggota: false }]);
     assert.deepEqual((await pool.query("SELECT status,family_id FROM daftar_ulang WHERE id=$1", [blocked])).rows, [{status: "terisi", family_id: null}]);
   }
@@ -152,7 +154,8 @@ test("panel meminta tinjau ulang jika isian atau pilihan grup berubah sebelum di
 
 
 test("format tanggal awal memvalidasi tanggal kalender", () => {
-  assert.equal(initialMemberPassword("1992-02-29"), "29021992");
+  assert.equal(initialMemberPassword("1999-01-30"), "01-30-1999");
+  assert.equal(initialMemberPassword("1992-02-29"), "02-29-1992");
   for (const value of ["", "1993-02-29", "2000-13-01", "2999-01-01"]) assert.equal(initialMemberPassword(value), null);
 });
 
@@ -185,7 +188,7 @@ test("akun orang tua unik, pemakaian ulang akun pegawai, aktivasi keluarga lama 
   const roles = (await pool.query("SELECT role_code FROM profile_role WHERE profile_id=$1 ORDER BY role_code",[staff.id])).rows.map(r=>r.role_code);
   assert.deepEqual(roles,["anggota","karyawan"]);
   const created = await readAccount(mother.email);
-  assert.ok(created.must_change_password && verifyPassword("04121991",created.password_hash));
+  assert.ok(created.must_change_password && verifyPassword("12-04-1991",created.password_hash));
   assert.equal((await pool.query("SELECT count(*)::int AS n FROM profile WHERE lower(trim(profile_email))=$1",[father.email])).rows[0].n,1);
   assert.equal((await pool.query("SELECT count(*)::int AS n FROM auth_account WHERE name=$1",[data.anak[0].fullName])).rows[0].n,0);
   assert.equal((await run(original,"provision-active"))?.issue,null);

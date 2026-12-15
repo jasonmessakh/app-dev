@@ -1,5 +1,11 @@
 # Eunike SuperApp 2027
 
+## Tahap 0 · Pendaftaran Anak
+
+[Ketentuan, pemetaan data dan hasil uji](docs/qa/tahap-0.md) · [Panduan BPE](docs/modules/aktivasi.md) · [Migrasi 0009](docs/database/migrations.md)
+
+Keluarga lama membuka **Pendaftaran Anak** sesudah masuk ke portal Member. Satu pengajuan per periode dapat mencakup beberapa anak. Pengaju melanjutkan, pasangan memantau. Aktivasi mempertahankan akun, sandi dan grup pribadi orang tua. Sebelum menjalankan versi ini, terapkan migrasi melalui `npm run db:deploy` pada basis data tujuan yang sesuai.
+
 **Koreksi izin oleh Atasan 1.** [Alur operator, contoh saldo minus dan rekap HRD](docs/qa/koreksi-izin-atasan.md).
 
 Untuk mengembangkan ruang Admin, buka [buku panduan UI/UX Admin](docs/ui-ux/Pedoman_UI_UX_Admin.md), [edisi PDF](docs/ui-ux/Pedoman_UI_UX_Admin.pdf) atau [catatan implementasi dan pengujian](docs/qa/implementasi-pedoman-admin.md).

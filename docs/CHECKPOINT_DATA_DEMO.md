@@ -45,7 +45,7 @@ Semua baris mempunyai peran **Karyawan HR**. Kode pegawai pada aplikasi memakai 
 | 07 | Livia Kusuma | livia@demo.eunike.test | SK | — | Daniel |
 | 08 | Rio Mahardika | rio@demo.eunike.test | EUREKA | — | Sinta |
 | 09 | Elsa Pramesti | elsa@demo.eunike.test | RSK | — | Sinta |
-| 10 | Dimas Utama | dimas@demo.eunike.test | RSK | — | Sinta |
+| 10 | Jovan Aditya dan Wina Anggraini | Raka Aditya | Diterima | Keluarga lama sudah memiliki kakak Rena. Pilih Tinjau dan aktifkan. Raka masuk SK Yusuf. Pilihan lama orang tua tidak mengubah grup pribadi atau menambah login. |
 
 **Contoh alur atasan.** Pengajuan Livia menuju Daniel. Pengajuan Daniel sendiri menuju Mira karena Mira juga memegang Atasan 1. Persetujuan Daniel atas pengajuan Livia menyelesaikan tahap tersebut. Peran Atasan 2 belum menjadi persetujuan berjenjang. Mira tidak mempunyai atasan langsung, sehingga pengajuannya mengikuti jalur HRD pengganti apabila syarat pengajuan lain terpenuhi. Nara dapat membuka ruang HRD. Akses BPE dan wawancara hanya melekat pada Tia dan Bayu sesuai penugasan contoh. Tidak ada akun superadmin yang dibuat. Contoh ini mengisi struktur pegawai. Kebijakan tahun, kuota dan transaksi cuti mengikuti data HR pada database tujuan.
 
@@ -70,7 +70,7 @@ Formulir yang belum diisi mempunyai token acak baru saat instalasi pertama. Data
 
 ## Grup untuk latihan daftar ulang
 
-Data latihan memakai UUID grup dari master yayasan. Impor master terlebih dahulu. Pada kasus 09, misalnya, pilih SK Yusuf untuk seorang anak dan SK Yakub untuk anak lainnya. Pada kasus 10, pilihan dua grup untuk ayah, satu untuk ibu, dan satu untuk anak sudah tersedia pada pemasangan baru.
+Data latihan memakai UUID grup dari master yayasan. Impor master terlebih dahulu. Gunakan SK Yusuf atau SK Yosua untuk pilihan Balita. Kasus 10 memiliki profil orang tua tanpa login. Aktivasi anak tambahan tidak membuatkan login. Gunakan akun Member yang sudah ada untuk menguji portal.
 
 Untuk mencoba kasus 09, masuk melalui pintu Admin sebagai Tia. Di **Admin → Daftar Ulang → Kelola**, gunakan **Salin tautan keluarga** dan buka tautan pada jendela privat. Isi grup untuk tiap orang dan kirim. Kembali ke jendela Admin, buka **Tinjau dan aktifkan**, periksa hasil, lalu aktifkan.
 
