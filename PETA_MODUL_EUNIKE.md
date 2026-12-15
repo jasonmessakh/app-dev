@@ -1,5 +1,9 @@
 # Eunike SuperApp | Peta modul dan panduan pengembangan
 
+## Pendaftaran Anak di portal Member
+
+[Alur dan akses](docs/modules/pendaftaran-sk.md) → [aktivasi](docs/modules/aktivasi.md) → [pendamping serta perpindahan kelas](docs/modules/group.md). [Keputusan Tahap 0 dan hasil pengujian](docs/qa/tahap-0.md) mencakup kontrak satu pengaju, data anak, keamanan jawaban dan riwayat keluarga. Kode portal berada di `src/app/portal/pendaftaran-anak/`. Resolusi identitas memakai `src/lib/sk-household.ts` dan relasi terverifikasi yang juga dipakai absensi.
+
 ## Absensi keluarga dan laporan per tipe grup
 
 [Kebijakan per tipe dan rekonsiliasi keluarga](docs/modules/group.md), [penempatan orang tua saat aktivasi](docs/modules/aktivasi.md) dan [pencatatan serta laporan per kelompok peserta](docs/modules/absensi-anggota.md) mengikuti pengaturan awal berdasarkan UUID tipe grup dan perubahan yang disimpan Super Admin untuk setiap tipe. Sesi lama mempertahankan peserta dan perhitungan historis. [Uji penerimaan](docs/qa/absensi-keluarga.md).

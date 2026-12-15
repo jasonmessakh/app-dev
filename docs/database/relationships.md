@@ -134,3 +134,6 @@ Setiap baris mewakili satu FK dalam snapshot. Aksi merujuk ke perubahan baris in
 | `sk_meeting.cancelled_by` | `profile.id` | `sk_meeting_cancelled_by_profile_id_fk` | no action | no action |
 | `visi_misi.pilih_sk_id` | `setting.id` | `visi_misi_pilih_sk_id_setting_id_fk` | no action | no action |
 | `visi_misi.jadwal_visi_misi_id` | `setting.id` | `visi_misi_jadwal_visi_misi_id_setting_id_fk` | no action | no action |
+| `visi_misi.family_id` | `family.id` | `visi_misi_family_id_family_id_fk` | no action | no action |
+| `visi_misi.owner_profile_id` | `profile.id` | `visi_misi_owner_profile_id_profile_id_fk` | no action | no action |
+| `visi_misi.period_id` | `setting.id` | `visi_misi_period_id_setting_id_fk` | no action | no action |

@@ -54,3 +54,7 @@ Pada ponsel dan desktop, buka daftar tipe sebagai Super Admin melalui keyboard, 
 ## Kelas BOR dan pengelolaan pertemuan
 
 Pada desktop serta HP, periksa pemilihan relasi yang menyebut grup asal, identitas petugas, status pertemuan dan pratinjau pembatalan. Gunakan keyboard saat memilih tipe atau grup untuk QR, mencentang konfirmasi dan kembali ke daftar. Uji dua profil bernama sama, satu profil di dua grup, pengulangan dari dua tab dan pemindaian dari perangkat. [Matriks penerimaan](bor-pertemuan-qr.md).
+
+## 15 Desember 2026 · Pendaftaran Anak
+
+Pada Chromium lokal, akun BPE membuka `/admin/pendaftaran/[id]` di desktop, memilih pewawancara lalu melanjutkan keputusan dan pembuatan daftar ulang pada lebar 390 piksel. Panel keluarga lama mengunci keluarga, menampilkan anak dan grup Balita, serta menyembunyikan perbaikan akses orang tua. Pemeriksaan pada lebar 360 piksel mencakup portal pengaju dan pasangan. Uji `test:sk:activation-ui` mencakup `/admin/daftar-ulang` dan peninjauan pilihan per profil. Perangkat fisik, WhatsApp, jaringan eksternal dan UAT yayasan belum diuji.

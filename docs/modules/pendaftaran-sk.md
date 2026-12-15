@@ -1,6 +1,12 @@
 # Pendaftaran Sahabat Kristus
 
-**IMPLEMENTED_UNVERIFIED** · CONFIRMED untuk keberadaan dan perilaku yang terlihat dalam kode. Pengujian di bawah adalah skenario penerimaan kecuali hasil eksekusi dinyatakan pada laporan verifikasi klon.
+## Pendaftaran Anak untuk keluarga lama
+
+Dari **Member → Pendaftaran Anak** (`/portal/pendaftaran-anak`), pilih periode, kirim Visi Misi dan lanjutkan pada kartu pengajuan itu. Satu keluarga hanya dapat mengirim sekali per periode. Pengirim pertama menjadi pengaju. Pasangan melihat proses dan menjawab undangan individunya sendiri. BPE membagikan tautan portal untuk Member dan tautan pribadi untuk penerima lain.
+
+Pilih Ya pada semua anak yang didaftarkan. Saudara bertanda Tidak tetap tersimpan di formulir. Tanggal lahir berfungsi sebagai bagian dari identitas. Keterangan belum berusia lima tahun tidak memicu hitungan umur atau penolakan. Detail keputusan, termasuk catatan pengembangan dan bahan diskusi, ada pada [Tahap 0](../qa/tahap-0.md).
+
+Pengujian alur Member tercatat di [hasil uji Tahap 0](../qa/tahap-0.md). Skenario di bawah yang belum memiliki bukti eksekusi tetap perlu diuji oleh tim penerima.
 
 Pada Compose standar, alamat publik untuk tautan SK mengikuti `APP_URL`. Nilai bawaan untuk uji lokal adalah `http://localhost:3003`. [Konfigurasi operasional](../operations/runbook.md).
 
@@ -8,8 +14,8 @@ Keluarga mengikuti Visi Misi dan menyampaikan keputusan. BPE menindaklanjuti per
 
 | Area | Implementasi dalam snapshot |
 |---|---|
-| Antarmuka | Keluarga membuka `/visi-misi`, `/pendaftaran`, `/isi/[token]` dan halaman terima kasih. BPE memakai `/admin/visi-misi`, `/admin/pendaftaran` dan detail per ID. `FormRenderer` menangani pertanyaan, pesan validasi dan draf perangkat. |
-| Izin | Beranda keluarga menawarkan Visi Misi dan pendaftaran tanpa akun serta tautan masuk Member, Staff dan Admin. Jika sesi sudah aktif, layout membuka beranda pintu yang dipilih atau meminta perubahan sandi awal. Dashboard, Visi Misi serta daftar dan detail registrasi memeriksa kewenangan Admin BPE atau Super Admin di server sebelum membaca data. Isian individu dan referensi memakai token penerima. |
+| Antarmuka | Keluarga lama membuka `/portal/pendaftaran-anak`. Keluarga baru membuka `/visi-misi`, `/pendaftaran`, `/isi/[token]` dan halaman terima kasih. BPE memakai `/admin/visi-misi`, `/admin/pendaftaran` dan detail per ID. `FormRenderer` menangani pertanyaan, pesan validasi dan draf perangkat. |
+| Izin | Beranda keluarga menawarkan Visi Misi dan pendaftaran tanpa akun serta tautan masuk Member, Staff dan Admin. Jika sesi sudah aktif, layout membuka beranda pintu yang dipilih atau meminta perubahan sandi awal. Dashboard, Visi Misi serta daftar dan detail registrasi memeriksa kewenangan Admin BPE atau Super Admin di server sebelum membaca data. Pengaju Member harus memiliki sesi dan relasi keluarga yang sesuai. Isian individu Member memeriksa identitas penerima. Isian publik dan referensi memakai token masing-masing. |
 | Data | visi_misi, registration_sk, registration_sk_parents, registration_sk_children, registration_sk_reference, setting, form dan tabel respons. Data calon tersimpan di tabel pendaftaran. Tahap aktivasi daftar ulang menghubungkannya ke profil keluarga yang dibuat atau ditemukan kembali. |
 | Kontrak dan integrasi | Server Actions submitVisiMisi, submitPendaftaran, submitIsian, setStatus. loadForm memilih versi aktif atau definisi kode. APP_URL dan waLink menyiapkan tautan tindak lanjut bagi petugas. saveUpload menulis berkas ke UPLOAD_DIR. |
 | Laporan | Dashboard /admin mengelompokkan status, SK tujuan, rekomendasi wawancara dan kelengkapan formulir. GET /admin/export menyusun CSV dari Visi Misi, registrasi serta relasinya. |
@@ -17,9 +23,9 @@ Keluarga mengikuti Visi Misi dan menyampaikan keputusan. BPE menindaklanjuti per
 ## Alur dan aturan bisnis
 
 1. Visi Misi menyimpan baris operasional dan, bila ada versi aktif, jawaban per pertanyaan dalam transaksi yang sama. ID Visi Misi di tautan pendaftaran mengisi ulang data keluarga. Parameter tautan lama juga dikenali.
-2. Keputusan “lanjutkan” menghasilkan status diajukan, dua baris orang tua serta maksimal empat anak dan tiga referensi yang memiliki nama. Keputusan menunda atau berhenti menyimpan status lalu keluar sebelum penambahan anggota.
-3. Orang tua dan referensi melengkapi formulir yang sesuai dengan token. Data lama yang sudah terisi ditolak saat dibaca kembali. Petugas dapat menjadwalkan wawancara dan menyimpan status diterima, ditolak atau diajukan.
-4. Keputusan diterima membuka pembuatan daftar ulang. Pada biodata daftar ulang, keluarga memilih satu atau beberapa grup aktif dari tipe yang diizinkan bagi orang tua atau anak pada biodata masing-masing. Setelah keluarga mengirim formulir, BPE dapat memilih **Tinjau dan aktifkan** dari halaman Daftar Ulang atau memproses keluarga dari detail pendaftaran. Pada detail keluarga yang sudah aktif, BPE dapat memilih **Periksa dan lengkapi akses Member orang tua**. Pesan pada layar membedakan email bersama, data belum lengkap, konflik identitas dan akun lama yang nonaktif. Periksa data keluarga sebelum mencoba kembali. [Alur aktivasi dan pemakaian akun Staff](aktivasi.md).
+2. Keputusan lanjut menyimpan satu baris untuk setiap orang tua yang dicantumkan, maksimal empat anak dan tiga referensi. Minimal satu anak harus bertanda Ya. Menunda atau berhenti menyimpan keputusan tanpa membuat baris lanjutan.
+3. Undangan individu Member membutuhkan sesi penerima yang benar. Penerima publik dan referensi mengisi lewat token unik. Kiriman berulang tidak menambah jawaban. Petugas dapat menjadwalkan wawancara dan mencatat keputusan.
+4. Setelah keputusan diterima, BPE membuat daftar ulang. Pengaju Member hanya melengkapi anak bertanda Ya. Keluarga baru juga memilih grup pribadi orang tua. BPE meninjau dan mengaktifkan melalui Daftar Ulang atau detail pendaftaran. [Panduan aktivasi](aktivasi.md).
 
 ## Verifikasi keputusan BPE
 
@@ -75,3 +81,7 @@ Daftar menampilkan 50 pendaftaran per halaman. Pilih status untuk kembali ke hal
 ## Tampilan Admin, Desember 2026
 
 Nama pasangan pada wawancara terdekat di Dasbor SK membuka objek melalui pola tautan nama. Di Visi Misi, tindakan WhatsApp dan Pendaftaran menggunakan kontrol terpisah. Pada daftar Pendaftaran, periksa cakupan masing-masing unduhan sebelum mengekspor. Di detail, tautan lampiran serta tindakan tindak lanjut harus dapat ditelusuri dengan keyboard.
+
+## Sumber dan verifikasi Tahap 0
+
+`src/lib/sk-household.ts` memeriksa keluarga dan pengaju. `src/lib/sk-progress.ts` menyusun status, sedangkan `src/lib/sk-children.ts` memeriksa pilihan setiap anak. Jalankan `npm run test:sk:db` dan `npm run test:sk:household-ui`. Formulir Member tidak menyimpan draf pribadi di localStorage.

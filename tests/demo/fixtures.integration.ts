@@ -90,7 +90,7 @@ test("absensi calon SK memiliki tujuh sesi lengkap, satu sebagian dan dua kosong
   assert.ok(rows.slice(0, 7).every(r => r.hadir > 0 && r.hadir < r.total));
 });
 
-test("akun orang tua kasus 10 baru mendapat akses dan sandi latihan ketika diaktifkan", async () => {
+test("uji terisolasi pembuatan akses demo dan sandi latihan, dengan pembatalan transaksi", async () => {
   const id = demoId("registration", 10);
   const { rows: [registration] } = await pool.query("SELECT data FROM daftar_ulang WHERE registration_sk_id=$1", [id]);
   const data = registration.data as DUData;

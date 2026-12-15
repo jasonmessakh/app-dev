@@ -5,7 +5,7 @@
 | Artefak | Peran |
 | --- | --- |
 | `drizzle.config.ts` | Mengarahkan Drizzle Kit ke enam berkas skema dan direktori `drizzle/`. Dialek PostgreSQL. |
-| `drizzle/meta/_journal.json` | Jurnal versi format 7. Entri 0000 sampai 0008 mencatat baseline, katalog peran, status keanggotaan, absensi anggota, Manajemen Grup, durasi pengajuan HR, koreksi izin, kebijakan absensi per tipe serta pertemuan BOR dan QR. |
+| `drizzle/meta/_journal.json` | Jurnal versi format 7. Entri 0000 sampai 0009 mencatat baseline, katalog peran, status keanggotaan, absensi anggota, Manajemen Grup, durasi pengajuan HR, koreksi izin, kebijakan absensi per tipe serta pertemuan BOR dan QR. |
 | `drizzle/0000_unified_hr.sql` | Baseline pembuatan tipe enum, tabel, constraint dan indeks. SHA-256 berkas asli adalah `1b287577bd682760b7b6baa156bf2d35a7e290fc66a3aed7049b6751629e1c5d`. |
 | `drizzle/0001_admin_role_groups.sql` | Menetapkan nama Admin BPE dan Admin HRD serta kelompok admin untuk kode admin_bpe dan hrd. Penugasan profile_role, email, hash sandi, dan ID pegawai lama tidak ditulis ulang oleh migrasi ini. |
 | `drizzle/0002_profile_group_status.sql`, `drizzle/meta/0002_snapshot.json` | Inventarisasi dan konversi status, lalu wajibkan nilai non-NULL dengan CHECK empat status. |
@@ -14,6 +14,7 @@
 | `drizzle/0006_hr_request_correction.sql`, `drizzle/meta/0006_snapshot.json` | Riwayat koreksi, kewajiban saldo per permohonan dan indeks ledger yang mendukung koreksi berulang. |
 | `drizzle/0007_sk_attendance_policy.sql`, `drizzle/meta/0007_snapshot.json` | Kebijakan tipe, snapshot peserta dan tautan keluarga.  |
 | `drizzle/0008_bor_qr_meetings.sql`, `drizzle/meta/0008_snapshot.json` | Kelas BOR, pertemuan, integritas KTB, pembatalan, roster sumber. Snapshot 0008 menjadi acuan kamus data. |
+| `drizzle/0009_sk_family_application.sql`, `drizzle/meta/0009_snapshot.json` | Ikatan pengaju, keluarga dan periode SK, indeks unik serta tanggal opsional bagi orang tua tunggal. |
 | `drizzle/meta/0001_snapshot.json` | Snapshot setelah migrasi katalog. Struktur fisik sama dengan baseline dan identitas snapshot menunjuk ke snapshot sebelumnya. |
 | `drizzle/meta/0000_snapshot.json` | Snapshot fisik baseline. Tidak memuat dua view yang dimuat oleh skrip rilis. |
 | `drizzle/hr-view.sql` | Membuat atau mengganti `hr_balance`. Satu baris per hak pada `hr_entitlement`, berisi id, employee_id, year, bucket, usable_until, available, reserved, used dan expired. Nilai saldo merupakan jumlah delta ledger, default agregat nol. |
@@ -101,3 +102,9 @@ Pasangkan migrasi 0008 dengan jurnal dan snapshot rilis. Kelas, pilihan relasi p
 Sebelum menerapkan batas KTB Kelompok, tinjau profil yang mempunyai beberapa penempatan aktif pada grup aktif dari UUID tipe tersebut. Penempatan pendamping murni tidak menghabiskan slot. Selidiki rangkap anggota/pengurus bersama pengelola grup sebelum mengubah data. Uji upgrade 0007 dengan konflik nyata sintetis, lalu ulangi dengan data yang disepakati dalam basis lokal terisolasi `_test`. Bandingkan snapshot, status tiap sesi, rekap semester dan ekspor sebelum serta sesudah. [Aturan KTB](../modules/group.md#penempatan-ktb-kelompok).
 
 PostgreSQL menyimpan `group.active_ktb` sebagai kolom turunan. Trigger dan FK komposit menyesuaikan `profile_group.group_active_ktb` ketika sumber atau status grup berubah. Kolom turunan `active_ktb_profile_id` dilindungi UNIQUE DEFERRABLE INITIALLY DEFERRED agar perpindahan dalam satu transaksi dapat selesai sebelum pemeriksaan final. Preflight menolak database dengan dua penempatan aktif dan menampilkan ID profil terkait. Pada tabel besar, siapkan waktu pemeliharaan untuk kolom tersimpan dan validasi FK.
+
+## Migrasi 0009 untuk Pendaftaran Anak
+
+Terapkan sebelum memulai aplikasi. `visi_misi` menambah tiga UUID opsional dengan FK ke `family`, `profile` dan `setting`. CHECK `visi_misi_member_context` mewajibkan ketiganya lengkap atau seluruhnya kosong. `visi_misi_family_period_uq` menjamin satu pengajuan Member per keluarga dan periode. Beberapa baris publik lama dengan NULL tetap valid. Tiga kolom tanggal orang tua atau pernikahan menerima NULL untuk formulir satu orang tua. Tidak ada perubahan sandi, konversi massal atau pengisian relasi dengan tebakan nama.
+
+Uji pemasangan baru dan peningkatan dari skema 0008 pada PostgreSQL lokal. Periksa `npm run db:deploy`, `npm run db:check` serta `python3 tools/database_docs.py --check` dan [bukti Tahap 0](../qa/tahap-0.md). Pemulihan data memerlukan cadangan konsisten sebelum pembaruan.

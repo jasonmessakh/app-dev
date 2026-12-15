@@ -173,7 +173,7 @@ Tabel tanpa garis pada diagram ini: `hr_calendar_year`.
 
 ## schema.ts
 
-31 tabel dalam berkas ini, 45 FK keluar. Daftar tabel: `absensi`, `absensi_alasan`, `absensi_calon_sk`, `absensi_family_link`, `absensi_guest`, `absensi_sesi`, `bor_class`, `bor_class_member`, `bor_class_officer`, `event`, `event_group`, `event_type`, `family`, `group`, `group_type`, `group_type_attendance_policy`, `jadwal_calon_sk`, `message_log`, `profile`, `profile_family`, `profile_group`, `registration_sk`, `registration_sk_children`, `registration_sk_interviewer`, `registration_sk_parents`, `registration_sk_reference`, `setting`, `sk_meeting`, `sk_wa_template`, `user`, `visi_misi`.
+31 tabel dalam berkas ini, 48 FK keluar. Daftar tabel: `absensi`, `absensi_alasan`, `absensi_calon_sk`, `absensi_family_link`, `absensi_guest`, `absensi_sesi`, `bor_class`, `bor_class_member`, `bor_class_officer`, `event`, `event_group`, `event_type`, `family`, `group`, `group_type`, `group_type_attendance_policy`, `jadwal_calon_sk`, `message_log`, `profile`, `profile_family`, `profile_group`, `registration_sk`, `registration_sk_children`, `registration_sk_interviewer`, `registration_sk_parents`, `registration_sk_reference`, `setting`, `sk_meeting`, `sk_wa_template`, `user`, `visi_misi`.
 
 ```mermaid
 erDiagram
@@ -278,6 +278,9 @@ erDiagram
     direction TB
     setting |o..o{ visi_misi : "pilih_sk_id"
     setting |o..o{ visi_misi : "jadwal_visi_misi_id"
+    family |o..o{ visi_misi : "family_id"
+    profile |o..o{ visi_misi : "owner_profile_id"
+    setting |o..o{ visi_misi : "period_id"
 ```
 
 Tabel tanpa garis pada diagram ini: `sk_wa_template`.

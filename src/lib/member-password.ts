@@ -4,5 +4,5 @@ export function initialMemberPassword(birthday: string) {
   const date = new Date(birthday + "T00:00:00Z");
   if (!Number.isFinite(date.valueOf()) || date.toISOString().slice(0, 10) !== birthday || date > new Date()) return null;
   const [year, month, day] = birthday.split("-");
-  return day + month + year;
+  return [month, day, year].join("-");
 }

@@ -29,6 +29,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sor
     loadWaTemplates(),
   ]);
   const link = (r: (typeof rows)[number]) => {
+    if (r.familyId) return `${appUrl()}/portal/pendaftaran-anak`;
     const q = new URLSearchParams({ vm: r.id, fullNameSuami: r.namaAyah ?? "", nomorHpSuami: r.waAyah ?? "", fullNameIstri: r.namaIbu ?? "",
       noHpIstri: r.waIbu ?? "", tanggalPernikahan: r.tglAnniversary ?? "", alamat: r.alamatLengkap ?? "" });
     return `${appUrl()}/pendaftaran?${q}`;

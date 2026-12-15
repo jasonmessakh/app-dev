@@ -47,3 +47,7 @@ Admin dapat mengurutkan tampilan daftar formulir melalui kepala tabel, serta ver
 ## Tampilan Admin, Desember 2026
 
 Dari daftar Form Builder, pilih **Kelola** pada formulir yang dituju. Nama aksesibel kontrol membedakan formulir antarbaris. Periksa label yang tetap terlihat saat mengubah isian di pengaturan pilihan dan editor. Uji penelusuran versi dan pertanyaan dengan keyboard sebelum memeriksa tindakan publikasi.
+
+## Formulir keluarga pada Tahap 0
+
+`familyForm` menerapkan pilihan orang tua yang dicantumkan di atas definisi versi terbit maupun cadangan. Portal mengisi identitas dari sesi dan periode dari pengajuan. Pertahankan key `anak1Daftar` hingga `anak4Daftar` dengan nilai Ya atau Tidak. Saat lanjut, setiap anak bernama perlu pilihan eksplisit dan sedikitnya satu anak harus bertanda Ya. Jangan membuat validasi batas usia. Jawaban `periode` berversi juga dipakai saat membaca riwayat. [Alur dan bukti pengujian](../qa/tahap-0.md).

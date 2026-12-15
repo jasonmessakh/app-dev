@@ -37,3 +37,7 @@ Aksi HR lazimnya mengembalikan `Result<T>` dengan `ok`, `message`, dan opsional 
 ## Pelaporan admin
 
 Pada /admin/export, parameter opsional pendaftaran menerima semua atau satu status pendaftaran. Rekap terfilter hanya mencakup pendaftaran. Nilai di luar daftar menghasilkan HTTP 400.
+
+## Pengajuan keluarga SK
+
+[Kontrak aksi dan parameter](server-actions.md) memakai rute portal `/portal/pendaftaran-anak` untuk keluarga lama. ID pengaju dan keluarga tidak pernah diambil dari input. Server memeriksa sesi untuk Visi Misi Member, pendaftaran, jawaban individu dan daftar ulang. Respons progres tidak berisi token atau catatan internal BPE. [Aturan Tahap 0](../qa/tahap-0.md).

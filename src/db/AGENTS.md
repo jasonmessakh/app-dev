@@ -9,3 +9,7 @@ Ikuti AGENTS.md di akar proyek.
 3. Pertahankan checksum migrasi awal serta keputusan pencabutan peran lama. Saat menambah migrasi, uji pemasangan baru dan peningkatan dari salinan sintetis. Pemeriksaan release --check menggunakan transaksi rollback dan melewati sebagian pekerjaan jika baseline sudah tercatat. Jangan gunakan hasil itu sebagai bukti seluruh migrasi berikutnya berhasil.
 
 4. Gunakan basis data uji khusus. seed-demo menambahkan data latihan, sehingga jalankan hanya pada dataset pengujian yang memang disiapkan untuk seed tersebut.
+
+## Pengajuan keluarga SK
+
+Migrasi 0009 menambahkan tiga FK pada `visi_misi`. Jaga konsistensi seluruhnya NULL atau lengkap serta keunikan keluarga dan periode. Jangan mengisi data lama berdasarkan nama. Pertahankan UUID periode pada perubahan label. Periksa bentuk fisik `form_response.created_at` saat menelusuri jawaban `periode`. Buktikan isi lama tetap utuh setelah dua kali deploy di database uji. [Panduan migrasi](../../docs/database/migrations.md).

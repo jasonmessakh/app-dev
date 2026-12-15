@@ -18,7 +18,7 @@ export default async function Page({ searchParams }: {
   const query = await searchParams;
   const { pilih, activation } = query;
   const rows = await db.select({
-    id: registrationSK.id, father: registrationSK.fullNameHusband, mother: registrationSK.fullNameWife,
+    id: registrationSK.id, member: registrationSK.isMember, father: registrationSK.fullNameHusband, mother: registrationSK.fullNameWife,
     sk: registrationSK.pilihSK, status: daftarUlang.status, filledAt: daftarUlang.filledAt, activatedAt: daftarUlang.activatedAt,
   }).from(registrationSK)
     .leftJoin(daftarUlang, eq(daftarUlang.registrationSKID, registrationSK.id))
@@ -53,11 +53,11 @@ export default async function Page({ searchParams }: {
           <Table sort={{ query, fields: ["pasangan", "sk", "status", "diisi", "diaktifkan", null] }} head={["Pasangan", "SK", "Status daftar ulang", "Diisi", "Diaktifkan", "Tindakan"]}>
             {ordered.map(r => (
               <tr key={r.id}>
-                <Td className="font-medium">{r.father} &amp; {r.mother}</Td><Td>{r.sk}</Td>
+                <Td className="font-medium">{[r.father, r.mother].filter(Boolean).join(" & ")}</Td><Td>{r.sk}</Td>
                 <Td><Badge v={r.status ?? "belum_dibuat"} /></Td><Td>{r.filledAt ? fmtTgl(r.filledAt) : "-"}</Td><Td>{r.activatedAt ? fmtTgl(r.activatedAt) : "-"}</Td>
                 <Td><div className="flex flex-wrap gap-x-3 gap-y-2">
                   {(r.status === "terisi" || r.status === "aktif") && <Link className={detailLinkCls} prefetch={false}
-                    href={`/admin/daftar-ulang?pilih=${r.id}#aktivasi`}>{r.status === "terisi" ? "Tinjau dan aktifkan" : "Periksa akses"}</Link>}
+                    href={`/admin/daftar-ulang?pilih=${r.id}#aktivasi`}>{r.status === "terisi" ? "Tinjau dan aktifkan" : r.member ? "Lihat aktivasi" : "Periksa akses"}</Link>}
                   <Link className={detailLinkCls} href={`/admin/pendaftaran/${r.id}`} aria-label={`Kelola pendaftaran ${r.father || ""} dan ${r.mother || ""}`}>Kelola</Link>
                 </div></Td>
               </tr>))}

@@ -25,7 +25,7 @@ Kriteria berikut menerjemahkan perilaku sumber menjadi pemeriksaan yang dapat di
 | Anggota biasa ingin masuk ke akun pribadi. | Sesi valid dari pintu mobile membuka Home. Tab Profil menampilkan nama dan email. Pengguna yang wajib mengganti sandi menuju /password. | [Identitas](../modules/identitas.md) |
 | Member dengan tugas Staff memakai dua pintu. | Dengan akun rangkap yang sama, kedua pintu membuka Home dengan kotak Member di atas Staff. Home, Kalender dan Profil tersedia di navigasi bawah. | [Identitas](../modules/identitas.md), [Profil](../modules/profil.md) |
 | Admin BPE bertugas lintas cabang. | Di HP tugas BPE hanya mencatat absensi calon SK. Di desktop ia mengelola pendaftaran, jadwal dan daftar ulang seluruh cabang. | [Absensi calon SK](../modules/absensi-sk.md), [matriks izin](../security/permissions.md) |
-| Orang tua sudah menjadi Staff saat aktivasi. | Peran Member ditambahkan pada identitas yang cocok. Login Staff, sandi dan penugasannya tetap berlaku. Orang tua yang mendapat akun baru masuk dengan email pribadi dan sandi awal DDMMYYYY lalu mengganti sandi. | [Aktivasi](../modules/aktivasi.md) |
+| Orang tua sudah menjadi Staff saat aktivasi. | Peran Member ditambahkan pada identitas yang cocok. Login Staff, sandi dan penugasannya tetap berlaku. Orang tua yang mendapat akun baru masuk dengan email pribadi dan sandi awal MM-DD-YYYY lalu mengganti sandi. | [Aktivasi](../modules/aktivasi.md) |
 | Pemilik tugas dan Admin ingin melihat perubahan jadwal. | Batalkan wawancara lama dan buat jadwal baru dengan pewawancara lain dari detail pendaftaran. Pada pembacaan ulang, jadwal lama hilang dan jadwal baru muncul bagi pewawancara yang ditugaskan. Kalender desktop BPE menunjukkan perubahan untuk cabang terkait. | [Kalender](../modules/kalender.md), [skenario penerimaan](../qa/portal-kalender.md) |
 
 ## Batas keputusan
@@ -46,3 +46,7 @@ Pegawai mengajukan izin 2 jam yang disetujui atasannya. Setelah kejadian, atasan
 Uji satu kelas Balita dengan dua saudara dan orang tua yang juga guru. Catatan orang tua tersimpan sekali, status anak diisi sendiri, dan satu tamu bernama hanya dapat dicatat untuk anak yang hadir saat belum ada orang tua yang ditandai hadir. Periksa pula kelas Anak Kecil/Besar tanpa anak aktif, akun rangkap pada grup dewasa, akses pengurus lintas grup serta semester yang melintasi perubahan tipe. Gunakan [SKA-01 sampai SKA-12](../qa/absensi-keluarga.md) dan [panduan laporan](../modules/absensi-anggota.md).
 
 Kelas BOR menggabungkan peserta menurut relasi grup asal. Pertemuan massal QR mencatat diri peserta dengan akun terautentikasi pada jendela WIB. [Penerimaan kelas BOR, QR, pembatalan dan keanggotaan KTB](../qa/bor-pertemuan-qr.md).
+
+## Pendaftaran Anak pada Tahap 0
+
+Pengirim Visi Misi pertama adalah satu-satunya pengaju untuk keluarga dan periode SK itu. Pasangan hanya memantau pengajuan serta menjawab undangan individu miliknya. Satu formulir bisa mendaftarkan dua anak dan mencatat saudara lain. Hanya yang bertanda Ya masuk daftar ulang. Usia di bawah lima tahun merupakan informasi. Grup awal SK Anak Balita dan kebijakan pendamping mengikuti [keputusan serta pengujian Tahap 0](../qa/tahap-0.md). Alur lengkap untuk keluarga lama masih dalam pengembangan dan menjadi bahan diskusi. Parent Control belum dirilis.

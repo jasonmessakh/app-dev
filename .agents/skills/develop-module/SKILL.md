@@ -16,3 +16,7 @@ description: Mengembangkan atau memperluas modul Eunike dengan memetakan rute, t
 5. Uji kriteria penerimaan, penolakan dan kompatibilitas data lama. Tutup melalui docs/development/documentation-sync.md dengan bukti dan catatan status.
 
 Untuk modul terjadwal, ikuti kontrak di docs/calendar.md dan isi bagian integrasi kalender dalam templates/module.md. Sertakan pengujian perubahan jadwal, pembatalan, peserta dan visibilitas per peran.
+
+## Pendaftaran Anak dan aktivasi SK
+
+Telusuri satu pengajuan dari Visi Misi sampai aktivasi. Cocokkan relasi orang tua terverifikasi di portal dengan roster absensi. Pisahkan pengaju, pasangan pemantau, penerima individu dan BPE. Status bersama tampil pada setiap anak bertanda Ya. Parent Control belum tersedia. Lihat [Tahap 0](../../../docs/qa/tahap-0.md).

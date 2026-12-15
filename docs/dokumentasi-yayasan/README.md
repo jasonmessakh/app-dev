@@ -1,5 +1,9 @@
 # Dokumentasi operasional Yayasan Eunike
 
+## Edisi 15 Desember 2026
+
+[Catatan Tahap 0](../qa/tahap-0.md) menjelaskan pengajuan keluarga lama di portal Member. Spesifikasi 01, arsitektur 02, SOP 04 dan buku PDF telah diselaraskan. Kamus 03 mencatat migrasi 0009. Matriks 06 memuat 113 skenario, termasuk UAT-SK0-01 sampai UAT-SK0-07. Penguji yayasan mengisi hasil, bukti dan tanggal uji lokal. Hasil otomatis disimpan terpisah.
+
 Edisi 11 Desember 2026 mencakup Beranda Member dan Staf, pembaruan biodata dan foto pribadi, direktori keluarga dengan rincian profil khusus Super Admin, pengurutan daftar Admin, Manajemen Grup serta alur Cuti, Sakit, dan Izin di HP, penarikan permohonan Menunggu dan antrean Atasan 1 atau HRD. Pada desktop, HRD dapat membaca rekap bulanan dan mengunduh satu lembar Excel yang merinci izin, sakit dan cuti. Panduan ini juga mencakup katalog grup SK, daftar ulang per biodata, status keanggotaan, portal Member, Staff dan Admin, layanan cuti dan kalender lintas modul. [Buku panduan gabungan](Dokumentasi_Eunike_SuperApp_2027.pdf) menyediakan versi baca. Gunakan berkas Word dan Excel berikut untuk pembaruan, pengujian penerimaan dan serah terima.
 
 | Berkas | Pemakai dan kegunaan |

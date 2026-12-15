@@ -3,7 +3,7 @@ import type { FormDef } from "./types";
 export const visiMisiForm: FormDef = {
   id: "visi-misi",
   title: "Visi Misi BIK Sahabat Kristus",
-  intro: "Khusus dibuka bagi keluarga yang memiliki anak usia 5 tahun ke bawah (SK Kelapa Gading, SK Grand Wisata, SK Athalia).",
+  intro: "Khusus dibuka bagi keluarga yang memiliki anak yang belum berusia 5 tahun (SK Kelapa Gading, SK Grand Wisata, SK Athalia).",
   sections: [
     { title: "Data Keluarga", fields: [
       { name: "alamatLengkap", label: "Alamat lengkap dengan kode pos", type: "textarea", required: true },

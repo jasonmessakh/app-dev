@@ -14,3 +14,7 @@ description: Mengubah halaman atau komponen React/Next Eunike, termasuk formulir
 4. Pertahankan tautan, query string, urutan fokus, state pending/validasi, redirect dan penyimpanan draf per formulir bila sudah digunakan.
 
 5. Uji keyboard dan perangkat sempit/lebar, error server dan refresh. Jalankan typecheck/build, lalu perbarui inventaris halaman dan komponen.
+
+## Pendaftaran Anak dan aktivasi SK
+
+Uji Pendaftaran Anak di portal Member pada dua sesi. Tampilkan aksi lanjutan hanya untuk pengaju, status untuk pasangan dan isian individu hanya untuk penerima. Pisahkan draf pengguna publik. Jangan simpan draf Member di perangkat bersama. Tampilkan usia sebagai keterangan dan segarkan progres setelah kiriman. Lihat [Tahap 0](../../../docs/qa/tahap-0.md).

@@ -10,10 +10,11 @@ type Props = {
   action: (prev: FormState, fd: FormData) => Promise<FormState>;
   defaults?: Record<string, string>;
   hidden?: Record<string, string>;
-  draftKey: string;
+  draftKey?: string;
+  locked?: string[];
 };
 
-export function FormRenderer({ def, action, defaults = {}, hidden = {}, draftKey }: Props) {
+export function FormRenderer({ def, action, defaults = {}, hidden = {}, draftKey, locked = [] }: Props) {
   const [state, formAction, pending] = useActionState(action, { ok: false });
   const [step, setStep] = useState(0);
   const [values, setValues] = useState<Record<string, string | string[]>>(defaults);
@@ -24,13 +25,14 @@ export function FormRenderer({ def, action, defaults = {}, hidden = {}, draftKey
 
   useEffect(() => {
     if (state.ok && state.successPath) {
-      localStorage.removeItem(draftKey);
+      if (draftKey) localStorage.removeItem(draftKey);
       router.replace(state.successPath);
     }
   }, [state, draftKey, router]);
 
   // Pulihkan draft dari perangkat
   useEffect(() => {
+    if (!draftKey) return;
     const saved = localStorage.getItem(draftKey);
     if (saved) setValues((v) => ({ ...JSON.parse(saved), ...v }));
   }, [draftKey]);
@@ -44,7 +46,7 @@ export function FormRenderer({ def, action, defaults = {}, hidden = {}, draftKey
   }, [state, def]);
 
   const update = (name: string, val: string | string[]) =>
-    setValues((v) => { const n = { ...v, [name]: val }; localStorage.setItem(draftKey, JSON.stringify(n)); return n; });
+    setValues((v) => { const n = { ...v, [name]: val }; if (draftKey) localStorage.setItem(draftKey, JSON.stringify(n)); return n; });
 
   const visible = (f: Field) => !f.showIf || values[f.showIf.name] === f.showIf.equals;
 
@@ -57,7 +59,7 @@ export function FormRenderer({ def, action, defaults = {}, hidden = {}, draftKey
   };
 
   return (
-    <form ref={formRef} action={(fd) => { formAction(fd); }} className="space-y-6">
+    <form ref={formRef} action={formAction} className="space-y-6">
       {Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
 
       <div>
@@ -71,7 +73,7 @@ export function FormRenderer({ def, action, defaults = {}, hidden = {}, draftKey
         <section key={s.title} data-step={i} hidden={i !== step} className="card space-y-5">
           <div><h2 className="text-xl font-semibold">{s.title}</h2>{s.description && <p className="mt-1 text-sm text-muted">{s.description}</p>}</div>
           {s.fields.filter(visible).map((f) => (
-            <FieldInput key={f.name} f={f} value={values[f.name]} onChange={update} error={state.fieldErrors?.[f.name]} />
+            <FieldInput key={f.name} f={f} locked={locked.includes(f.name)} value={values[f.name]} onChange={update} error={state.fieldErrors?.[f.name]} />
           ))}
         </section>
       ))}
@@ -88,7 +90,7 @@ export function FormRenderer({ def, action, defaults = {}, hidden = {}, draftKey
   );
 }
 
-function FieldInput({ f, value, onChange, error }: { f: Field; value?: string | string[]; onChange: (n: string, v: string | string[]) => void; error?: string }) {
+function FieldInput({ f, value, onChange, error, locked }: { f: Field; locked: boolean; value?: string | string[]; onChange: (n: string, v: string | string[]) => void; error?: string }) {
   const v = value ?? (f.type === "checkbox" ? [] : "");
   const fieldId = `field-${f.name}`;
   const label = <span className="font-medium">{f.label}{f.required && <span className="text-red-600"> *</span>}</span>;
@@ -122,7 +124,7 @@ function FieldInput({ f, value, onChange, error }: { f: Field; value?: string | 
   else if (f.type === "file") input = (
     <input type="file" id={fieldId} name={f.name} accept="image/*,application/pdf" required={f.required} className="input mt-2" />);
   else input = (
-    <input type={f.type} id={fieldId} name={f.name} required={f.required} className="input mt-2" value={v as string}
+    <input type={f.type} readOnly={locked} id={fieldId} name={f.name} required={f.required} className="input mt-2" value={v as string}
       inputMode={f.type === "tel" ? "tel" : undefined} onChange={(e) => onChange(f.name, e.target.value)} />);
 
   return (

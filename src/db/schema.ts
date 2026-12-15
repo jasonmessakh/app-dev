@@ -83,10 +83,10 @@ export const visiMisi = pgTable("visi_misi", {
   id: id(), createdAt: createdAt(),
   alamatLengkap: text("alamat_lengkap").notNull(),
   namaAyah: text("nama_ayah").notNull(), waAyah: text("wa_ayah").notNull(),
-  emailAyah: text("email_ayah").notNull(), tglLahirAyah: date("tgl_lahir_ayah").notNull(),
+  emailAyah: text("email_ayah").notNull(), tglLahirAyah: date("tgl_lahir_ayah"),
   namaIbu: text("nama_ibu").notNull(), waIbu: text("wa_ibu").notNull(),
-  emailIbu: text("email_ibu").notNull(), tglLahirIbu: date("tgl_lahir_ibu").notNull(),
-  tglAnniversary: date("tgl_anniversary").notNull(),
+  emailIbu: text("email_ibu").notNull(), tglLahirIbu: date("tgl_lahir_ibu"),
+  tglAnniversary: date("tgl_anniversary"),
   pilihSKID: uuid("pilih_sk_id").references(() => setting.id),          // category = pilihan_sk
   namaAnak: text("nama_anak").notNull(), tglLahirAnak: date("tgl_lahir_anak").notNull(),
   kelasAnak: text("kelas_anak"), sekolahAnak: text("sekolah_anak"),
@@ -100,7 +100,13 @@ export const visiMisi = pgTable("visi_misi", {
   anggotaJemaat: text("anggota_jemaat"), beribadahDi: text("beribadah_di"),
   status: text("status").default("baru").notNull(),   // baru | difollowup | lanjut | stop
   registrationSKID: uuid("registration_sk_id"),
-});
+  familyId: uuid("family_id").references(() => family.id),
+  ownerProfileId: uuid("owner_profile_id").references(() => profile.id),
+  periodId: uuid("period_id").references(() => setting.id),
+}, t => [
+  uniqueIndex("visi_misi_family_period_uq").on(t.familyId, t.periodId),
+  check("visi_misi_member_context", sql`num_nonnulls(${t.familyId}, ${t.ownerProfileId}, ${t.periodId}) IN (0,3)`),
+]);
 
 /* ===== Pendaftaran SK (sudah ada + kolom penghubung) ===== */
 export const registrationSK = pgTable("registration_sk", {

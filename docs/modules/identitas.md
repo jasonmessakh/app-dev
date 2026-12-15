@@ -73,3 +73,7 @@ Di Akun & Peran, terapkan filter untuk membatasi daftar. **Reset filter** mengem
 Akun Member dan Staff memakai lima pintu bawah secara berurutan, **Home**, **Kalender**, **Scan QR**, **Pengumuman** dan **Profil**. Pemindai menggunakan profil akun aktif dan kebijakan pertemuan. Di Pengumuman, server mengambil notifikasi yang tertuju ke identitas pengguna pada profil yang sedang masuk. Pesan HR memerlukan akses HR yang berlaku. Daftar menampilkan 20 pesan per halaman dengan waktu WIB. Tautan rincian mengikuti tujuan portal yang diizinkan. Pengumuman menggunakan pesan yang sudah diterbitkan modul sumber. [Panduan pindai](pertemuan-qr.md).
 
 Untuk menghindari salah penerima, daftar pengumuman memerlukan hubungan akun–profil yang jelas. Jika satu identitas pengguna penerima terhubung ke dua profil, pesan tidak ditampilkan sampai hubungan diperiksa. Modul yang membuat pemberitahuan tetap menjadi penerbit pesan.
+
+## Identitas keluarga dan Pendaftaran Anak
+
+Portal menampilkan menu untuk Member dewasa dengan relasi Ayah atau Ibu yang sah dan tidak ambigu. Rute dan aksi server memeriksa kembali hubungan ini. Akun tambahan atau grup pribadi baru tidak dibuat saat keluarga lama mengaktifkan anak. Untuk aktivasi keluarga baru, setiap akun Member baru wajib mengganti sandi awal tanggal lahirnya dalam format MM-DD-YYYY. Akun Staff yang cocok tetap memakai sandi lama. Lihat [batas akses dan uji](../qa/tahap-0.md).

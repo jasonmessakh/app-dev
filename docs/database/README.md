@@ -4,8 +4,8 @@ Dokumentasi ini mengikuti rilis yang disertakan di ZIP. Skema utama PostgreSQL a
 
 | Referensi | Isi |
 | --- | --- |
-| [Kamus data](data-dictionary.md) | Seluruh 581 kolom dalam 71 tabel (snapshot 0008), tipe, nilai default, kolom wajib, primary key, indeks, constraint unik dan check |
-| [Peta relasi](relationships.md) | 103 foreign key lengkap dengan kolom asal, kolom tujuan, ON UPDATE dan ON DELETE |
+| [Kamus data](data-dictionary.md) | Seluruh 584 kolom dalam 71 tabel (snapshot 0009), tipe, nilai default, kolom wajib, primary key, indeks, constraint unik dan check |
+| [Peta relasi](relationships.md) | 106 foreign key lengkap dengan kolom asal, kolom tujuan, ON UPDATE dan ON DELETE |
 | [ERD](erd.md) | Diagram fisik per berkas skema |
 | [Migrasi dan view](migrations.md) | Jalur adopsi skema, view di luar snapshot, role lama, seed dan batas pemeriksaan drift |
 | [Inventaris awal](../01-project-audit/original-database-inventory.md) | Hitungan, sumber dan bukti pemeriksaan yang mendasari dokumentasi ini |

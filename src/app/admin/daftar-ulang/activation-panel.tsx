@@ -4,15 +4,17 @@ import Link from "next/link";
 import { asc, eq, inArray } from "drizzle-orm";
 import { db } from "../../../db";
 import { isDemoParentAccount } from "../../../db/demo/parent-access";
-import { family, group, groupAttendancePolicy, groupType } from "../../../db/schema";
+import { family, group, groupAttendancePolicy, groupType, registrationSK } from "../../../db/schema";
 import type { daftarUlang } from "../../../db/schema-admin";
 import type { DUData } from "../../../lib/daftar-ulang";
 import { isRegistrationTypeAllowed, readGroupIds } from "../../../lib/sk-groups";
+import { applicationOwner } from "@/lib/sk-household";
 import { matchFamily } from "../../../lib/sk-family-match";
 import { btnCls, btnGhost, inputCls } from "../ui";
 import { aktifkanDU } from "./actions";
 
 const messages = new Map([
+  ["period", "Keluarga ini sudah memiliki pengajuan pada periode yang sama. Periksa riwayat Pendaftaran Anak sebelum melanjutkan."],
   ["child", "Periksa nama dan tanggal lahir anak. Ada isian ganda atau kecocokan dengan profil anak yang perlu dikonfirmasi."],
   ["family-companion", "Periksa relasi anak dan orang tua pada keluarga yang dipilih. Super Admin perlu memverifikasi relasi sebelum aktivasi dapat dilanjutkan."],
   ["review", "Periksa kembali pilihan keluarga."],
@@ -38,11 +40,17 @@ export async function ActivationPanel({ du, origin, issue, query }: Props) {
   const message = issue && messages.get(issue);
   const data = du.data as unknown as DUData | null;
   const complete = data?.suami && data.istri && Array.isArray(data.anak);
+  const link = await applicationOwner(db, du.registrationSKID);
+  const [reg] = await db.select({ member: registrationSK.isMember }).from(registrationSK).where(eq(registrationSK.id, du.registrationSKID));
+  const [bound] = link ? await db.select({ id: family.id, name: family.familyName }).from(family).where(eq(family.id, link.familyId)) : [];
+  const familyMatch = bound ? { automatic: bound.id, candidates: [bound], review: false }
+    : complete && du.status === "terisi" ? await matchFamily(db, data) : null;
+  const returning = !!(link || reg?.member || familyMatch?.automatic);
   const people = complete ? [
     { role: "Ayah", audience: "parent" as const, person: data.suami },
     { role: "Ibu", audience: "parent" as const, person: data.istri },
     ...data.anak.map((person, i) => ({ role: `Anak ${i + 1}`, audience: "child" as const, person })),
-  ].filter(({ person }) => person?.fullName?.trim()) : [];
+  ].filter(({ person, audience }) => person?.fullName?.trim() && (!returning || audience === "child")) : [];
   const selections = people.map(({ role, audience, person }) => ({ role, audience, person, ids: readGroupIds(person.groupIds) ?? [] }));
   const selectedIds = [...new Set(selections.flatMap(s => s.ids))];
   const showReview = du.status === "terisi" || (du.status === "aktif" && selectedIds.length > 0);
@@ -62,10 +70,10 @@ export async function ActivationPanel({ du, origin, issue, query }: Props) {
   const invalidGroups = members.some(({ audience, groups }) => !groups.length ||
     groups.some(g => !g?.active || !isRegistrationTypeAllowed(audience, g.typeId)));
   const canActivate = du.status === "terisi" && complete && members.length > 0 && !invalidGroups;
-  const match = canActivate ? await matchFamily(db, data) : null;
+  const match = canActivate ? familyMatch : null;
   const choices = match?.review ? await db.select({ id: family.id, name: family.familyName, address: family.familyAddress })
     .from(family).orderBy(asc(family.familyName)) : [];
-  const demoCredentials = du.status === "aktif" && data && (
+  const demoCredentials = !returning && du.status === "aktif" && data && (
     await isDemoParentAccount(db, du.registrationSKID, data.suami?.email ?? "") ||
     await isDemoParentAccount(db, du.registrationSKID, data.istri?.email ?? "")
   );
@@ -78,6 +86,7 @@ export async function ActivationPanel({ du, origin, issue, query }: Props) {
     {message && <p role="alert" className="text-red-700">{message}{issue === "ktb-membership" && <> <Link href="/admin/group" className="admin-text-action">Buka Manajemen Grup</Link></>}</p>}
     {canActivate && (issue === "group" || issue === "groups-missing") && <p role="status">Pilihan grup saat aktivasi sebelumnya belum dapat digunakan. Periksa kembali pilihan keluarga yang tampil sekarang.</p>}
     {du.status === "menunggu" && <p>Menunggu keluarga mengisi formulir daftar ulang.</p>}
+    {returning && <p role="status">Pendaftaran anak dari keluarga lama. Akun dan grup pribadi orang tua tetap sama. Pendamping mengikuti pengaturan grup anak.</p>}
     {showReview && members.length > 1 && <SortMenu query={query} scope="keluarga" fields={[["peran","Peran"],["nama","Nama"],["email","Email"],["lahir","Tanggal lahir"],["grup","Grup pilihan"]]} />}
     {showReview && members.length > 0 && <dl className="space-y-3 rounded-lg bg-gray-50 p-3">
       {orderedMembers.map(({ role, audience, person, groups }) => <div key={role}>
@@ -110,20 +119,22 @@ export async function ActivationPanel({ du, origin, issue, query }: Props) {
         <select className={inputCls} name="reviewFamily" required defaultValue="">
           <option value="">Pilih hasil pemeriksaan</option>
           {choices.map(f => <option key={f.id} value={f.id}>{match.candidates.some(c => c.id === f.id) ? "Kemungkinan cocok: " : ""}{f.name} · {f.address || "Alamat belum diisi"} · {f.id.slice(0, 8)}</option>)}
-          <option value="new">Sudah diperiksa, ini keluarga baru</option>
+          {!returning && <option value="new">Sudah diperiksa, ini keluarga baru</option>}
         </select></label>}
       <button className={`${btnCls} w-full`}>Aktifkan daftar ulang</button>
     </form>}
     {du.status === "aktif" && <>
       <p className="text-green-700">Pendaftaran SK selesai. Keluarga dan profil sudah aktif.</p>
+      {!returning && <>
       {issue === "ready" && <p role="status">Akses Member orang tua sudah siap.</p>}
       <p>Saat pertemuan, sampaikan alamat <a href="/masuk/member" className="admin-text-action">Masuk Member</a> dan gunakan email masing-masing. {demoCredentials
-        ? "Gunakan sandi demo untuk akun baru dengan email latihan. Untuk email lain, gunakan tanggal lahir dengan format DDMMYYYY."
-        : "Akun baru memakai tanggal lahir dengan format DDMMYYYY."} Ganti sandi awal saat pertama masuk. Pemilik akun lama memakai sandi yang biasa digunakan.</p>
+        ? "Gunakan sandi demo untuk akun baru dengan email latihan. Untuk email lain, gunakan tanggal lahir dengan format MM-DD-YYYY."
+        : "Akun baru memakai tanggal lahir dengan format MM-DD-YYYY."} Ganti sandi awal saat pertama masuk. Pemilik akun lama memakai sandi yang biasa digunakan.</p>
       <form action={aktifkanDU}>{fields}
         <input type="hidden" name="reviewFamily" value="provision-active" />
         <button className={btnGhost}>Periksa dan lengkapi akses Member orang tua</button>
       </form>
+      </>}
     </>}
   </div>;
 }

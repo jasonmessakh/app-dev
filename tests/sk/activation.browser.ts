@@ -26,7 +26,7 @@ test("Keluarga memilih grup per orang dan BPE mengaktifkan dari daftar ulang", {
   const tag = randomUUID(), actor = randomUUID();
   const typeFor = {
     musik: "KTB Kelompok", doa: "KBK 1", baca: "KTB Kelompok",
-    seni: "SK Anak Balita", renang: "SK Anak Besar", lama: "SK Anak Besar", guru: "SK Guru",
+    seni: "SK Anak Balita", renang: "SK Anak Balita", lama: "SK Anak Balita", guru: "SK Guru", lanjutan: "SK Anak Besar",
   };
   const groups = Object.fromEntries(Object.keys(typeFor).map(name => [name, randomUUID()]));
   const email = `bpe-${tag}@example.invalid`;
@@ -105,6 +105,7 @@ test("Keluarga memilih grup per orang dan BPE mengaktifkan dari daftar ulang", {
     assert.equal(await fatherGroups.getByText("SK Anak Balita", { exact: true }).count(), 0);
     for (const prefix of ["s", "i", "a0", "a1"]) {
       assert.equal(await choice(prefix, groups.guru).count(), 0);
+      assert.equal(await choice(prefix, groups.lanjutan).count(), 0);
       const forbidden = prefix.startsWith("a") ? [groups.musik, groups.doa, groups.baca] : [groups.seni, groups.renang, groups.lama];
       for (const id of forbidden) assert.equal(await choice(prefix, id).count(), 0);
     }
@@ -146,7 +147,7 @@ test("Keluarga memilih grup per orang dan BPE mengaktifkan dari daftar ulang", {
     await submit.click();
     await form.getByRole("alert").first().waitFor();
     assert.deepEqual(await readDraft(), previous, "Grup yang pindah ke tipe orang tua harus ditolak pada kiriman anak.");
-    await db.query('UPDATE "group" SET group_type_id=$1 WHERE id=$2', [typeIds.get("SK Anak Besar"), groups.lama]);
+    await db.query('UPDATE "group" SET group_type_id=$1 WHERE id=$2', [typeIds.get("SK Anak Balita"), groups.lama]);
     await form.goto(readyForm);
     await db.query('UPDATE "group" SET is_active=false WHERE id=$1', [groups.lama]);
     await submit.click();
@@ -198,8 +199,8 @@ test("Keluarga memilih grup per orang dan BPE mengaktifkan dari daftar ulang", {
       assert.ok(member);
       assert.equal(!!member.identity, person.parent);
       assert.equal(!!member.login, person.parent);
-      assert.equal(member.total, person.groups.length + (person.parent ? 1 : 0));
-      assert.deepEqual(member.companions ?? [], person.parent ? [groups.seni] : []);
+      assert.equal(member.total, person.groups.length + (person.parent ? 2 : 0));
+      assert.deepEqual(member.companions ?? [], person.parent ? [groups.seni, groups.renang].sort() : []);
       assert.deepEqual(member.groups, person.groups.sort());
     }
 

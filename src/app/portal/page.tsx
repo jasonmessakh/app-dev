@@ -6,15 +6,18 @@ import { actorFromSession } from "@/hr/auth";
 import { hasHrPortalAccess, isPortalReviewer, reviewCount } from "@/hr/queries";
 import { QuickLinks, type Shortcut } from "./quick-links";
 import styles from "./home.module.css";
+import { db } from "@/db";
+import { memberHousehold } from "@/lib/sk-household";
 import { hasBorAssignment } from "@/bor/service";
 
 export const metadata = { title: "Beranda · Yayasan Eunike" };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ hr?: string }> }) {
   const user = await requireMobileUser();
-  const [{ hr }, employee, managed, canEnterBor] = await Promise.all([
+  const [{ hr }, employee, managed, canEnterBor, household] = await Promise.all([
     searchParams, actorFromSession(user), user.profileId ? listManagedGroups(user.profileId) : [],
     user.roles.includes("admin") || (user.profileId ? hasBorAssignment(user.profileId) : false),
+    memberHousehold(db, user),
   ]);
   const bpe = user.roles.includes("karyawan");
   const interviewer = user.roles.includes("interviewer");
@@ -27,6 +30,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ h
       { label: "Tugas", icon: "tugas" },
     );
     if (interviewer) member.push({ label: "Wawancara", icon: "wawancara", href: "/wawancara" });
+    if (household) member.push({ label: "Pendaftaran Anak", icon: "parent", href: "/portal/pendaftaran-anak", wide: true });
     member.push({ label: "Laporan Absen", icon: "laporan", notice: "Laporan kehadiran pribadi belum tersedia." },
       { label: "Parent Control", icon: "parent", wide: true });
   }

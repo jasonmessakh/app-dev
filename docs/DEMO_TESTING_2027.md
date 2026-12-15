@@ -83,3 +83,7 @@ Tiga puluh permohonan terbagi rata menjadi sepuluh cuti, sepuluh sakit, dan sepu
 Lihat [panduan cuti](modules/cuti.md), [panduan absensi anggota](modules/absensi-anggota.md) dan [panduan Manajemen Grup](modules/group.md) untuk definisi peran, status dan perhitungan.
 
 Pada basis demo sebelumnya, migrasi mempertahankan durasi permohonan yang telah dibuat. Super Admin dapat mengaktifkan 2 atau 4 jam melalui Jenis Pengajuan. Contoh Bayu dan Nara dengan pilihan durasi berjam-jam di panduan ini mengikuti pemasangan paket demo pada basis baru.
+
+## Menguji Pendaftaran Anak
+
+Pilih pasangan akun Member dari satu keluarga sintetis yang sudah mempunyai login. Selesaikan penggantian sandi awal, buka dua sesi browser terpisah dan gunakan periode uji yang belum dipakai keluarga itu. Ikuti [skenario Tahap 0](qa/tahap-0.md). Latihan lama nomor 10 menguji pencocokan keluarga yang belum mempunyai login, sehingga sesi portal diuji menggunakan keluarga dengan akun aktif. Paket ini tidak mengubah jumlah akun atau menyiapkan data staging.

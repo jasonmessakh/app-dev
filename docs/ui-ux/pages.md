@@ -114,3 +114,9 @@ Konteks **Kelas anak dengan pendamping keluarga** tersedia bersama pilihan **Ana
 | `/portal/pengumuman` | Daftar pengumuman dalam cakupan akun portal. |
 
 Rincian kelas Admin dan portal dapat diakses melalui `/admin/bor/[id]` dan `/portal/bor/[id]`. Pada `/portal/bor/sesi/[id]` petugas melihat baris terpisah bagi setiap orang dan grup asal yang dipilih untuk pertemuan itu. Pengumuman memeriksa identitas profil dan menampilkan paling banyak 20 pesan per halaman.
+
+## Pendaftaran Anak di HP
+
+`/portal/pendaftaran-anak` terbuka bagi orang tua Member terverifikasi. Beranda menempatkannya di bagian Member sebelum Parent Control. Kartu periode memuat nama setiap anak terpilih dan statusnya. Tautan lanjut hanya untuk pengaju. `mulai` memilih periode, `daftar` menunjuk Visi Misi, `ulang` menunjuk pendaftaran dan `individu` menunjuk undangan pribadi yang diverifikasi saat dibuka.
+
+Keluarga baru memilih kedua orang tua atau satu orang tua di halaman publik. Hanya grup SK Anak Balita ditawarkan untuk anak. BPE memeriksa keluarga lama tanpa mengganti tautan keluarga. [Skenario verifikasi](../qa/tahap-0.md).

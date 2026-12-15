@@ -1,5 +1,12 @@
 # Changelog
 
+## 15 Desember 2026 · Tahap 0
+
+- Portal Member menampilkan Pendaftaran Anak, hak pengaju dan progres setiap anak. Satu keluarga dapat mendaftarkan dua anak dalam satu pengajuan. Satu periode tidak menerima dua pengajuan Member dari keluarga yang sama.
+- Pilihan Ya atau Tidak menentukan anak yang diteruskan. Usia di bawah lima tahun hanya keterangan. Daftar ulang menawarkan SK Anak Balita dan memakai kebijakan pendamping admin.
+- Penambahan anak memakai keluarga semula tanpa membuat akun atau mengganti grup pribadi orang tua. Akun Member baru memakai sandi awal MM-DD-YYYY dan wajib menggantinya.
+- [Migrasi 0009](docs/database/migrations.md), [skenario dan hasil uji](docs/qa/tahap-0.md), dokumentasi yayasan, petunjuk agen dan keterampilan pengembangan ikut diperbarui.
+
 ## 12 Desember 2026 · Kelas BOR, pertemuan massal dan QR
 
 Kelas BOR mencatat status pada relasi orang dan grup asal yang dipilih. Pertemuan massal memakai jendela WIB dan QR untuk satu profil yang berhak. Super Admin dapat membatalkan salah pertemuan dengan alasan, sambil mempertahankan catatan kehadiran. Satu profil dapat terdaftar sebagai anggota atau pengurus aktif pada satu KTB Kelompok yang aktif. [Kelas BOR](docs/modules/event-bor.md) · [Pertemuan dan pemindai](docs/modules/pertemuan-qr.md) · [UAT](docs/qa/bor-pertemuan-qr.md).
