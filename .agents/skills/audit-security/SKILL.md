@@ -14,3 +14,7 @@ description: Meninjau secara defensif autentikasi, otorisasi, kerahasiaan data d
 4. Catat kondisi temuan, dampak yang masuk akal, bukti jalur/simbol dan mitigasi. Bedakan kelemahan teramati, celah bukti dan kontrol yang telah diverifikasi.
 
 5. Verifikasi perbaikan dengan fixture sintetis, akun uji peran minimum dan pengujian perilaku yang diizinkan/ditolak. Tulis hasil tersanitasi ke dokumentasi keamanan.
+
+## Pendaftaran Anak dan aktivasi SK
+
+Pastikan login Member, peran orang tua, keluarga dan hak pengaju diperiksa ulang di server. Periksa penolakan akses anak, keluarga lain dan hubungan ambigu dengan data sintetis. Jangan masukkan token undangan atau data pribadi ke bukti pengujian. Sandi awal orang tua baru harus diganti sebelum akses portal. Pertahankan sandi akun lama. Lihat [Tahap 0](../../../docs/qa/tahap-0.md).

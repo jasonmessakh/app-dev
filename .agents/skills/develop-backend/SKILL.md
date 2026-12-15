@@ -14,3 +14,7 @@ description: Menerapkan aturan bisnis server Eunike pada server actions, kueri, 
 4. Pertahankan kontrak pemanggil untuk redirect, Result atau FormState. Perbarui cache/rute yang menampilkan data setelah commit sesuai pola modul.
 
 5. Uji logika domain dan jalur integrasi pada DB sintetis. Dokumentasikan hasil, efek samping dan batas penanganan kesalahan.
+
+## Pendaftaran Anak dan aktivasi SK
+
+Pakai `memberHousehold`, `ownsApplication` dan `individualRecipient` pada operasi yang relevan. Kunci Visi Misi saat menyimpan pendaftaran dan periksa konflik periode saat rekonsiliasi. Aktivasi keluarga lama memproses anak dan pendamping tanpa provisioning ulang. Pastikan penolakan membatalkan transaksi. Lihat [Tahap 0](../../../docs/qa/tahap-0.md).
